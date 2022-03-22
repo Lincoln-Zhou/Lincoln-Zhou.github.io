@@ -53,7 +53,7 @@ Be advised, this is only one of the solutions, you actually can upload the image
 
 ## Add a Favicon
 
-To add a favicon, you need to have some favicon icons first. You can design one by yourself (which can be unique but time-consuming), or just use some online generators, such as [favicon.io](https://favicon.io/favicon-generator/).
+To add a favicon, you need to have some favicon icons first. You can design one by yourself (which can be unique but time-consuming), or just use some online generators, such as [favicon.io](https://favicon.io/favicon-generator/), or [Favicon Generator](https://www.websiteplanet.com/webtools/favicon-generator/), each with their unique features, just choose one which suits your demand!
 
 
 
