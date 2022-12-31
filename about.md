@@ -4,11 +4,11 @@ title: About
 permalink: /about/
 ---
 
-Developer, student
+Undergraduate at College of Surveying and Geo-Informatics, Tongji University.
 
-Prefer programming in Python/C++
+Interest Field: computer vision, pattern recognition, machine learning
 
-Learning Swift, Java and GIS
+Skills: Python, C++, C#, MATLAB
 
 Have affection for Apple ecosystem, technology and gaming
 
