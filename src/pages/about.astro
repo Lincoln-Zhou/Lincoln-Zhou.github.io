@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro'
+import {contactEmail} from '../lib/blog'
 ---
 <Site title="关于" section="about" description="关于 Lincoln Zhou 和这个个人博客。">
   <div class="archive about">
@@ -8,7 +9,7 @@ import Site from '../layouts/Site.astro'
       <h2>你好，我是 Lincoln Zhou。</h2>
       <p>我喜欢摄影和旅行，也写代码。这个博客始于 2020 年，我会不定期地发布一些旅行记录或者技术分享。</p>
       <h2>联系我</h2>
-      <p><a href="mailto:zhoulang731@icloud.com">zhoulang731@icloud.com</a><br/><a href="https://github.com/Lincoln-Zhou">GitHub</a>　<a href="https://stackoverflow.com/users/12524821/lang-zhou">Stack Overflow</a></p>
+      <p><a href={'mailto:'+contactEmail}>{contactEmail}</a><br/><a href="https://github.com/Lincoln-Zhou">GitHub</a>　<a href="https://stackoverflow.com/users/12524821/lang-zhou">Stack Overflow</a></p>
       <h2>关于本站</h2>
       <p>本站由 Astro 构建，托管在 GitHub Pages。可以通过 <a href="/feed.xml">Atom 订阅</a>获取更新。</p>
       <p class="credits">旧文封面配图来自 Unsplash 上的 <a href="https://unsplash.com/photos/tdnYk4qOGhc">ergonofis</a>、<a href="https://unsplash.com/photos/2j0acCTvBWM">Ilya Semenov</a>、<a href="https://unsplash.com/photos/A3UpneUkLHo">Denise Jans</a> 和 <a href="https://unsplash.com/photos/raLeFIxXgDY">Harrison Broadbent</a>。</p>

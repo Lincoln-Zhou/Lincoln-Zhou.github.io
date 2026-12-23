@@ -1,5 +1,6 @@
 import {getCollection, type CollectionEntry} from 'astro:content'
 export type Post=CollectionEntry<'posts'>
+export const contactEmail='zhoulang731@icloud.com'
 export const labels = {travel:'游记',tech:'技术'}
 export const dateISO=(date:Date)=>date.toISOString().slice(0,10)
 export const stamp=(date:Date)=>dateISO(date).replaceAll('-','.')
