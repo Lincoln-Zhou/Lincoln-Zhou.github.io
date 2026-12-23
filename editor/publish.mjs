@@ -136,7 +136,8 @@ export async function publish(root, data, progress = () => {}, test = {}) {
       await upload(project, d.album, { dry: true })
     }
     progress('正在用 Astro 构建网站，检查旧文章、链接和图片')
-    await command(project, process.execPath, 'node_modules/astro/bin/astro.mjs', 'build')
+    // Render again when only an album changed. Astro caches posts by Markdown content.
+    await command(project, process.execPath, 'node_modules/astro/bin/astro.mjs', 'build', '--force')
     await command(project, process.execPath, 'scripts/verify.mjs')
     const page = join(project, 'dist', d.fields.slug.trim(), 'index.html')
     if (!existsSync(page)) throw Error('没有生成文章页，请检查网址。')

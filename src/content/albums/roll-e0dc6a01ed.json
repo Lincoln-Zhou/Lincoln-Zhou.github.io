@@ -31,7 +31,15 @@
           "bytes": 142926,
           "sha256": "2668ec4ff18ddd8ca595e4894aceee05cde4b301b82d92a254718c802c501320"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 400
+      }
     },
     "IMG-9823": {
       "variants": [
@@ -63,7 +71,15 @@
           "bytes": 218698,
           "sha256": "ecbb5123bb9b1fc75d6d0edc791300990fa202ab19973cd3f0863a26aca908db"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 16.891mm f/2.8",
+        "focalLength": 16.89,
+        "aperture": 2.8,
+        "exposureTime": 0.008264462809917356,
+        "iso": 100
+      }
     },
     "IMG-9820": {
       "variants": [
@@ -95,7 +111,15 @@
           "bytes": 214718,
           "sha256": "a7fa55bb3e7a9834f172d96624d8f34577fe97bd11f04b2d4d6dadaf2dfa5367"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 6.93mm f/1.8",
+        "focalLength": 6.93,
+        "aperture": 1.8,
+        "exposureTime": 0.0017825311942959,
+        "iso": 64
+      }
     },
     "IMG-9826": {
       "variants": [
@@ -127,7 +151,15 @@
           "bytes": 209248,
           "sha256": "12e16787d29d5be31e6cec278b3efc7f52e3f572871567f9533dca1c83d02fea"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 6.93mm f/1.8",
+        "focalLength": 6.93,
+        "aperture": 1.8,
+        "exposureTime": 0.0010131712259371835,
+        "iso": 64
+      }
     },
     "DSC-3496": {
       "variants": [
@@ -159,7 +191,15 @@
           "bytes": 1087478,
           "sha256": "82d7d105c88cb7f57ffe842658dab041ee9467da6746b4d4915657e0f6d89478"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 9000
+      }
     },
     "DSC-3506": {
       "variants": [
@@ -191,7 +231,15 @@
           "bytes": 519966,
           "sha256": "e92007ba3e60f123cc84202c019622145733b3eb4f59e642e490f568e26417f9"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 330,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 5000
+      }
     },
     "DSC-3522": {
       "variants": [
@@ -223,7 +271,15 @@
           "bytes": 1338798,
           "sha256": "67b2f89a48cff29e649015ddb9ea673e8f6be90a0f08accd9a3ef72865e68776"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 6400
+      }
     },
     "DSC-3568": {
       "variants": [
@@ -255,7 +311,15 @@
           "bytes": 415600,
           "sha256": "a788551c5ab2f83f256244d87d36d5487c6fda956417262d417eda3e002dd73b"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 1800
+      }
     },
     "DSC-3652": {
       "variants": [
@@ -287,7 +351,15 @@
           "bytes": 229008,
           "sha256": "5fde013837c03a5880ce0707bc31d36c652f646f4a0e45e9127eb3d9cc1a52fd"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 330,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 720
+      }
     },
     "DSC-3847": {
       "variants": [
@@ -319,7 +391,15 @@
           "bytes": 99940,
           "sha256": "cfba121fcc7681ca02a2e46603c3f58c2493cffafc216f08f1625d11afff36f8"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 450
+      }
     },
     "DSC-3850": {
       "variants": [
@@ -351,7 +431,15 @@
           "bytes": 178492,
           "sha256": "27b4da4e58eb2a400587242e21ccc843c7c53b13676f83144cfd6e2e74b4f7bb"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 450
+      }
     },
     "DSC-3906": {
       "variants": [
@@ -383,7 +471,15 @@
           "bytes": 265778,
           "sha256": "66fcec44fa7ac0884eb3c1e1d2a98dcabcb90bcf724d391bfdcbf0eb08ac6e4f"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 500
+      }
     },
     "DSC-3938": {
       "variants": [
@@ -415,7 +511,15 @@
           "bytes": 144896,
           "sha256": "0a42eece89103c5c330201d0748f7dbbbf568838158447f22bd9b9a77096688d"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 320
+      }
     },
     "DSC-4030": {
       "variants": [
@@ -447,7 +551,15 @@
           "bytes": 371170,
           "sha256": "61d4803ca3c517ec7d35e63714173113566050173ed1533cff6c903f3d5270d9"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 470,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 500
+      }
     },
     "DSC-4179": {
       "variants": [
@@ -479,7 +591,15 @@
           "bytes": 135988,
           "sha256": "576d59f592af3daa7400854f34a881f922dfbf85377cab2926dead95ea247908"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 400
+      }
     },
     "DSC-4201": {
       "variants": [
@@ -511,7 +631,15 @@
           "bytes": 67558,
           "sha256": "1a7842c176788b88305afba36ca13bdfe782929b71fe4fe12cd057f84f2f6788"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 320
+      }
     },
     "DSC-4314": {
       "variants": [
@@ -543,7 +671,15 @@
           "bytes": 189196,
           "sha256": "17da957b8c23ca3bcc7d82dfea9e8a440f80a531fac8165e55f8559931429731"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 400
+      }
     },
     "DSC-3789": {
       "variants": [
@@ -575,7 +711,15 @@
           "bytes": 167544,
           "sha256": "d7e9525c94bfdfbe8be0f48f8ef171987eaa49a500f685aa906572cc00902948"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 300,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 500
+      }
     },
     "DSC-4158": {
       "variants": [
@@ -607,7 +751,15 @@
           "bytes": 140730,
           "sha256": "45cce1145195d851472b464fe1b62645f027de3f56db547f7ab3e68f18f64e31"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 500
+      }
     },
     "DSC-4454": {
       "variants": [
@@ -639,7 +791,15 @@
           "bytes": 258582,
           "sha256": "2f39f828f0fdab2237aa8a336f1ddaeadb44aababb86c3e6eede35cb01b2751e"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 640
+      }
     },
     "DSC-4512": {
       "variants": [
@@ -671,7 +831,15 @@
           "bytes": 233902,
           "sha256": "657b1ac08bbd4d63eb4e52851a0ba2f0786b0c0b88a7e77187d75b51329251bd"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 560
+      }
     },
     "DSC-4117": {
       "variants": [
@@ -703,7 +871,15 @@
           "bytes": 115150,
           "sha256": "d9cb93ceaa174ae60f6d6c83ba0965d1ee32246aef818d68b86653c9f742920a"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 460,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 450
+      }
     },
     "DSC-4613": {
       "variants": [
@@ -735,7 +911,15 @@
           "bytes": 115316,
           "sha256": "c5bc4fa25b541745bf0147154f7fee9645f00db8809591aad80824631353ce10"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 400
+      }
     },
     "DSC-4619": {
       "variants": [
@@ -767,7 +951,15 @@
           "bytes": 190332,
           "sha256": "afc753d34cca0a058524d8da69c4734ad45cd6f522f070536a6bf38cc0536ef7"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 600,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 450
+      }
     },
     "IMG-9818": {
       "variants": [
@@ -799,7 +991,15 @@
           "bytes": 353496,
           "sha256": "5b685bc9fb6861da526f4dc085632cbae183ccb53f4b34a7dd4e32ff34acfc78"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 6.93mm f/1.8",
+        "focalLength": 6.93,
+        "aperture": 1.8,
+        "exposureTime": 0.008264462809917356,
+        "iso": 64
+      }
     },
     "DSC-3605": {
       "variants": [
@@ -831,7 +1031,15 @@
           "bytes": 222040,
           "sha256": "96395a3e1f8cad41414692a05acbe0e60ee9f69d0335dd564c154ba7a0ed6364"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "NIKON Z5_2",
+        "lens": "NIKKOR Z 180-600mm f/5.6-6.3 VR",
+        "focalLength": 210,
+        "aperture": 6.3,
+        "exposureTime": 0.0004,
+        "iso": 2500
+      }
     },
     "IMG-9863": {
       "variants": [
@@ -863,7 +1071,15 @@
           "bytes": 320350,
           "sha256": "27bbbc3d83e8f551cf32ec00823eaa2580761ec5e0724d268818dcb57e242258"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 6.93mm f/1.8",
+        "focalLength": 6.93,
+        "aperture": 1.8,
+        "exposureTime": 0.008333333333333333,
+        "iso": 160
+      }
     },
     "IMG-9869": {
       "variants": [
@@ -895,7 +1111,15 @@
           "bytes": 268864,
           "sha256": "9917032cbbe14195a63a79f03448c75e794d89e66f7906f1c109cdae6f009cf2"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 6.93mm f/1.8",
+        "focalLength": 6.93,
+        "aperture": 1.8,
+        "exposureTime": 0.00017898693395382138,
+        "iso": 64
+      }
     },
     "IMG-9868": {
       "variants": [
@@ -927,7 +1151,15 @@
           "bytes": 719312,
           "sha256": "33285755c1d58525dd97aa035919cc09f4b906e7ac25bf2f237c5d551f859f43"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 16.891mm f/2.8",
+        "focalLength": 16.89,
+        "aperture": 2.8,
+        "exposureTime": 0.001567398119122257,
+        "iso": 32
+      }
     },
     "IMG-9866": {
       "variants": [
@@ -959,7 +1191,15 @@
           "bytes": 213342,
           "sha256": "fbcb837a8d5c4b7b50c4c591577393493d0a9a1a3df32b76fa13bbca2ebbbc76"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 16.891mm f/2.8",
+        "focalLength": 16.89,
+        "aperture": 2.8,
+        "exposureTime": 0.002347417840375587,
+        "iso": 50
+      }
     },
     "IMG-9875": {
       "variants": [
@@ -991,7 +1231,15 @@
           "bytes": 556646,
           "sha256": "d1cbff3eeb5e3e8063d2684e2e44244f67973ca64a47f54f42ab14bcd3f8aab6"
         }
-      ]
+      ],
+      "exif": {
+        "camera": "iPhone 18 Pro Max",
+        "lens": "iPhone 18 Pro Max back triple camera 16.891mm f/2.8",
+        "focalLength": 16.89,
+        "aperture": 2.8,
+        "exposureTime": 0.001567398119122257,
+        "iso": 25
+      }
     }
   }
 }

@@ -136,7 +136,15 @@ a:hover, button:hover, nav [aria-current]{color:var(--accent)}
 .pair,.photo-row{display:flex;gap:clamp(12px,1.35vw,18px);align-items:flex-start}
 :is(.pair,.photo-row) .print{position:static;transform:none;flex:calc(10 * var(--ratio)) 1 0;margin:0;max-width:100%}
 .photo-row figcaption{margin-top:9px;text-wrap:pretty}
-.pswp__caption{position:absolute;bottom:18px;left:7vw;right:7vw;text-align:center;pointer-events:none;color:#fafafa;font:400 .875rem/1.7 var(--sans)}
+.pswp .pswp__caption{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:4vw;right:4vw;text-align:center;pointer-events:none;color:#fafafa;font:500 .875rem/1.6 var(--sans);text-shadow:0 1px 5px #000;overflow-wrap:anywhere}
+.pswp__exif{white-space:pre-line;font:450 .8125rem/1.65 var(--sans);color:#c6c6c3;letter-spacing:.015em;word-spacing:.06em;font-variant-numeric:tabular-nums}
+.pswp__caption>:not(:empty)+.pswp__exif{margin-top:4px}
+.pswp .pswp__button--exif[hidden]{display:none}
+.pswp .pswp__button--exif[aria-pressed=false]:not(:hover,:focus){opacity:.6}
+@media(max-width:480px),(max-height:500px){
+ .pswp__exif{font-size:.75rem;line-height:1.5}
+ .pswp .pswp__caption{bottom:max(9px,env(safe-area-inset-bottom))}
+}
 @media(max-width:970px){
  :root{--body:91vw}
  .lead{gap:4%;grid-template-columns:60% 1fr}

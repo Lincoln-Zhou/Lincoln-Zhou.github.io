@@ -72,6 +72,8 @@ cp examples/first-trip.mdx src/content/posts/kyushu.mdx
 
 相册名用小写英文、数字和短横线。照片编号为 `相册名/文件名`，去掉扩展名，保留大小写，空格会转为短横线。再加照片时对完整相册重跑命令。尺寸清单写在 `src/content/albums/kyushu.json`，导出文件写在 `public/photographs/kyushu/`。
 
+编辑器和命令行会从原图的 EXIF 读取相机型号、镜头、焦距、光圈、曝光时间和 ISO。可用的参数会随相册清单公开，读者点开大图后可用 ⓘ 显示或隐藏。WebP 本身不含原始 EXIF，清单不记录定位和序列号。如需省略参数，导入已移除 EXIF 的副本即可。
+
 将 [游记模板](examples/first-trip.mdx) 中的示例文案、日期和照片编号换成自己的内容。封面自动出现在游记标题下。正文可用以下写法。
 
 ```mdx

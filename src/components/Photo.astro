@@ -13,7 +13,7 @@ const img=photo(id)
 const maxWidth=size==='panorama'?1560:size==='wide'?1160:800
 ---
 <figure class:list={['print',size]} style={'--ratio:'+img.width/img.height}>
-  <a class="zoom" href={img.full} data-pswp-width={img.width} data-pswp-height={img.height} data-caption={caption||alt} aria-label={'放大照片 · '+alt}>
+  <a class="zoom" href={img.full} data-pswp-width={img.width} data-pswp-height={img.height} data-caption={caption||alt} data-exif={img.exif} aria-label={'放大照片 · '+alt}>
     <img src={img.src} srcset={img.srcset} sizes={sizes||'min(96vw, '+maxWidth+'px)'} width={img.width} height={img.height} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':undefined} alt={alt}/>
   </a>
   {caption&&<figcaption>{caption}</figcaption>}

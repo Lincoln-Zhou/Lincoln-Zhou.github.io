@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
+import { readExif } from './photo-exif.mjs'
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const albumName = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -25,7 +26,9 @@ export async function develop(files, key, input) {
   if (!keyName.test(key)) throw new Error('Invalid photo name')
   await mkdir(files, { recursive: true })
   const raster = sharp(input, { limitInputPixels: 150000000 }).autoOrient()
-  const { width, height } = (await raster.metadata()).autoOrient
+  const metadata = await raster.metadata()
+  const { width, height } = metadata.autoOrient
+  const exif = readExif(metadata.exif)
   const longest = Math.min(2880, Math.max(width, height))
   const sizes = [480, 1280, 1920].filter((x) => x < longest * 0.94).concat(longest)
   const variants = []
@@ -40,7 +43,7 @@ export async function develop(files, key, input) {
     await writeFile(join(files, name), data)
     variants.push({ file: name, width: info.width, height: info.height, bytes: data.length, sha256 })
   }
-  return variants
+  return exif ? { variants, exif } : { variants }
 }
 
 // JPEGs exported from Lightroom are inputs only. Sharp auto-rotates and strips metadata.
@@ -64,16 +67,16 @@ export async function prepare(root, album, directory) {
     const key = basename(file, extname(file)).normalize('NFC').replace(/\s+/g, '-')
     if (!keyName.test(key) || names.has(key.toLowerCase())) throw new Error('Invalid or duplicate name: ' + file)
     names.add(key.toLowerCase())
-    const variants = await develop(files, key, join(directory, file))
-    // A second preparation retains already-hosted entries if all bytes match.
-    const old = previous?.photos[key]
-    next.photos[key] = old && JSON.stringify(old.variants) === JSON.stringify(variants) ? old : { variants }
+    next.photos[key] = await develop(files, key, join(directory, file))
   }
   for (const key of Object.keys(previous?.photos ?? {})) {
     if (!Object.hasOwn(next.photos, key))
       throw new Error('Existing image missing from input folder: ' + key + '. Use the complete album folder.')
   }
-  if (previous?.base?.startsWith('https://') && JSON.stringify(next.photos) === JSON.stringify(previous.photos))
+  // Caption metadata changes don't require another upload of identical WebPs.
+  if (previous?.base?.startsWith('https://') && Object.entries(next.photos).every(
+    ([key, p]) => JSON.stringify(p.variants) === JSON.stringify(previous.photos[key]?.variants)
+  ))
     next.base = previous.base
   await save(manifest, next)
   return next

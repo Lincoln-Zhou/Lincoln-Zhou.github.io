@@ -226,9 +226,9 @@ export async function addPhoto(root, info, bytes) {
   let key = base
   const taken = new Set(Object.keys(d.photos).map((n) => n.toLowerCase()))
   for (let i = 2; taken.has(key.toLowerCase()); i++) key = base + '-' + i
-  const variants = await develop(join(rootOf(root, d.id), 'media'), key, bytes)
+  const photo = await develop(join(rootOf(root, d.id), 'media'), key, bytes)
   checkDoc(root, info)
-  d.photos[key] = { variants, fingerprint }
+  d.photos[key] = { ...photo, fingerprint }
   d.published = false
   return { doc: storeDoc(root, d), key }
 }
@@ -349,7 +349,10 @@ export async function publication(root, d) {
     throw Error('这个文章网址已被使用，请另取一个。')
   const { used } = await renderPost(root, d)
   const keys = used.filter((id) => id.startsWith(d.album + '/')).map((id) => id.split('/')[1])
-  const photos = Object.fromEntries(keys.map((k) => [k, { variants: d.photos[k].variants }]))
+  const photos = Object.fromEntries(keys.map((k) => {
+    const { variants, exif } = d.photos[k]
+    return [k, exif ? { variants, exif } : { variants }]
+  }))
   const variants = Object.values(photos).flatMap((p) => p.variants)
   const meta = { ...source?.meta, ...f, draft: false }
   for (const k of ['subtitle', 'headline', 'cover', 'coverAlt']) if (!meta[k]) delete meta[k]

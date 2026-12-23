@@ -16,6 +16,7 @@ import {
 } from 'node:fs'
 import { addPhoto, openDoc, saveDoc, readDoc } from '../editor/workspace.mjs'
 import { publish } from '../editor/publish.mjs'
+import sharp from 'sharp'
 const cwd = process.cwd()
 const photo = readFileSync('public/images/mbp13.jpeg')
 const unused = readFileSync('public/images/mbp16.jpeg')
@@ -68,7 +69,11 @@ test('editor publishes one draft to an isolated remote and aborts both refs if R
     doc = result.doc
     return doc.album + '/' + result.key
   }
-  const used = await add('飞机.jpg', photo)
+  const tagged = await sharp(photo).withExif({
+    IFD0: { Model: 'Test camera', Artist: 'Private author' },
+    IFD2: { FNumber: '28/10', ExposureTime: '1/500', ISOSpeedRatings: '125', BodySerialNumber: 'Secret serial' }
+  }).jpeg().toBuffer()
+  const used = await add('飞机.jpg', tagged)
   await add('unused.jpg', unused)
   doc = saveDoc(root, {
     ...doc,
@@ -109,6 +114,12 @@ test('editor publishes one draft to an isolated remote and aborts both refs if R
   assert.match(output, /class="photo-set"/)
   assert.match(output, /<figcaption>窗前<\/figcaption>/)
   assert.match(output, /data-pswp-width/)
+  // Only the cover and the standalone photo have EXIF. The other five do not.
+  assert.equal(output.match(/data-exif=/g)?.length, 2)
+  assert.equal(output.match(/1\/500 s  ·  ISO 125/g)?.length, 2)
+  const album = git('show', 'origin/astro:src/content/albums/' + doc.album + '.json')
+  assert.equal(JSON.parse(album).photos['飞机'].exif.camera, 'Test camera')
+  assert.doesNotMatch(album + output, /Private author|Secret serial|fingerprint/)
   assert.doesNotMatch(output, /photo:roll-/)
   for (const branch of ['astro', 'master'])
     assert.doesNotMatch(git('ls-tree', '-r', '--name-only', 'origin/' + branch), /\.env\.local|unused-|\.drafts\//)

@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/verify.mjs",
+    "build": "astro build --force && node scripts/verify.mjs",
     "preview": "astro preview",
     "photos": "node --env-file-if-exists=.env.local scripts/photos.mjs",
     "test": "node --test tests/*.test.mjs",
@@ -23,6 +23,7 @@
     "@fontsource-variable/newsreader": "5.3.1",
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "astro": "7.5.3",
+    "exif-reader": "2.0.3",
     "photoswipe": "5.4.4",
     "sharp": "^0.35.0"
   },

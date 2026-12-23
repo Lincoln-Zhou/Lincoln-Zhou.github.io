@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { maxGroupSize, photoRows } from './photo-layout.mjs'
+import { exifText } from './photo-exif.mjs'
 
 // The same syntax and renderer are used by Astro and the local split preview.
 // Consecutive photo lines make one group, separated from other blocks by blank lines.
@@ -10,12 +11,14 @@ const isPhoto = (n) => n.tagName === 'img' && String(n.properties?.src).startsWi
 
 export function picture(id, manifest) {
   if (!photoID.test(id)) throw Error('无效照片编号 ' + id)
-  const variants = manifest?.photos[id.split('/')[1]]?.variants
+  const photo = manifest?.photos[id.split('/')[1]]
+  const variants = photo?.variants
   if (!variants?.length) throw Error('找不到照片 ' + id)
   const url = (v) => manifest.base + '/' + encodeURIComponent(v.file)
   const full = variants.at(-1)
   return {
     id,
+    exif: exifText(photo.exif),
     width: full.width,
     height: full.height,
     full: url(full),
@@ -45,6 +48,7 @@ export function figure(img, alt, caption, size, grouped = false) {
       'data-pswp-width': width,
       'data-pswp-height': height,
       'data-caption': caption || alt,
+      'data-exif': img.exif,
       'aria-label': '放大照片 · ' + alt
     },
     [element('img', { src, srcSet: srcset, sizes, width, height, alt, loading: 'lazy', decoding: 'async' })]
