@@ -1,0 +1,20 @@
+---
+import {photo} from '../lib/images'
+interface Props {
+  id:string
+  alt:string
+  caption?:string
+  size?:'normal'|'wide'|'panorama'|'inline'
+  priority?:boolean
+  sizes?:string
+}
+const {id,alt,caption,priority=false,size='normal',sizes}=Astro.props
+const img=photo(id)
+const maxWidth=size==='panorama'?1560:size==='wide'?1160:800
+---
+<figure class:list={['print',size]} style={'--ratio:'+img.width/img.height}>
+  <a class="zoom" href={img.full} data-pswp-width={img.width} data-pswp-height={img.height} data-caption={caption||alt} aria-label={'放大照片 · '+alt}>
+    <img src={img.src} srcset={img.srcset} sizes={sizes||'min(96vw, '+maxWidth+'px)'} width={img.width} height={img.height} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':undefined} alt={alt}/>
+  </a>
+  {caption&&<figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,26 @@
+---
+import Site from '../layouts/Site.astro'
+import List from '../components/List.astro'
+import Cover from '../components/Cover.astro'
+import {published,pathOf,stamp,dateISO} from '../lib/blog'
+const posts=(await published()).filter(p=>p.data.section==='travel')
+const albums=posts.filter(p=>p.data.cover)
+const notes=posts.filter(p=>!p.data.cover)
+---
+<Site title="游记" section="travel" description="旅途中的摄影和文字记录。">
+  <div class="archive">
+    <header class="page-title"><h1>游记</h1><em>Travel journals</em></header>
+    {posts.length===0&&<div class="quiet">
+      <img src="/sun.svg" alt="" width="37" height="37"/>
+      <p>第一篇游记还在整理中。</p>
+      <a class="read" href="/tech/">先读技术随笔</a>
+    </div>}
+    {albums.map((post,i)=><a class="album" href={pathOf(post)}>
+      <Cover post={post} priority={i===0}/>
+      <div><div class="meta">{post.data.topic}<time datetime={dateISO(post.data.date)}>{stamp(post.data.date)}</time></div>
+        <h2>{post.data.title}</h2><p>{post.data.description}</p>
+      </div>
+    </a>)}
+    <List posts={notes}/>
+  </div>
+</Site>

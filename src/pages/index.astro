@@ -1,0 +1,38 @@
+---
+import Site from '../layouts/Site.astro'
+import Cover from '../components/Cover.astro'
+import List from '../components/List.astro'
+import {published,labels,dateISO,stamp,pathOf} from '../lib/blog'
+import {photo} from '../lib/images'
+const posts=await published()
+const lead=posts.find(p=>p.data.featured&&p.data.cover)??posts.find(p=>p.data.cover)
+const other=posts.filter(p=>p!==lead)
+const cards=other.slice(0,3).filter(p=>p.data.cover)
+const rest=other.filter(p=>!cards.includes(p))
+---
+<Site image={lead&&photo(lead.data.cover!).full}>
+  <div class="sheet">
+    {lead&&<section class="lead">
+      <a class="lead-image" href={pathOf(lead)} aria-label={lead.data.title}><Cover post={lead} priority/></a>
+      <div class="lead-copy">
+        <div class="folio"><i></i>{lead.data.section==='travel'?'摄影游记':'技术精选'}<time datetime={dateISO(lead.data.date)}>{stamp(lead.data.date)}</time></div>
+        <h1><a href={pathOf(lead)}>{lead.data.headline??lead.data.title}</a></h1>
+        {(lead.data.subtitle||lead.data.headline)&&<div class="subtitle">{lead.data.subtitle??lead.data.title}</div>}
+        <p>{lead.data.description}</p>
+        <a class="read" href={pathOf(lead)}>阅读{lead.data.section==='travel'?'游记':'文章'}</a>
+      </div>
+    </section>}
+    {!lead&&<h1>Lincoln Zhou</h1>}
+    <section class="recent">
+      <div class="ruled"><h2>近来所记</h2><em>Recent entries</em>
+        <nav aria-label="文章分类"><a href="/" aria-current="page">全部</a><a href="/travel/">游记</a><a href="/tech/">技术</a></nav>
+      </div>
+      {cards.length>0&&<div class="cards">{cards.map(p=><a class="card" href={pathOf(p)}>
+        <div class="card-image"><Cover post={p}/></div>
+        <div class="meta">{labels[p.data.section]} · {p.data.topic}<time datetime={dateISO(p.data.date)}>{stamp(p.data.date)}</time></div>
+        <h3 lang={p.data.lang}>{p.data.title}</h3>
+      </a>)}</div>}
+      <List posts={rest}/>
+    </section>
+  </div>
+</Site>

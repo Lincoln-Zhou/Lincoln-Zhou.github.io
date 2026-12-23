@@ -1,0 +1,12 @@
+---
+import Site from '../layouts/Site.astro'
+import List from '../components/List.astro'
+import {published} from '../lib/blog'
+const posts=(await published()).filter(p=>p.data.section==='tech')
+---
+<Site title="技术" section="tech" description="编程、工具、硬件与个人博客的搭建记录。">
+  <div class="archive">
+    <header class="page-title"><h1>技术</h1><em>Technical notes</em></header>
+    <List {posts} byYear/>
+  </div>
+</Site>

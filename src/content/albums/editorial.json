@@ -1,0 +1,84 @@
+{
+  "base": "/photographs/editorial",
+  "photos": {
+    "board": {
+      "variants": [
+        {
+          "file": "board-480-93f63f258f3cb455.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 18330,
+          "sha256": "93f63f258f3cb4553a6134e32a3c209235ac98f17c84b5a93591606287ac7719"
+        },
+        {
+          "file": "board-1050-16ff0d3f8695af7b.webp",
+          "width": 1050,
+          "height": 700,
+          "bytes": 58678,
+          "sha256": "16ff0d3f8695af7b09f748530412f94acc4c5f3605e2f46119bba1e44609ff87"
+        }
+      ]
+    },
+    "drawers": {
+      "variants": [
+        {
+          "file": "drawers-480-a6ba4635706686d2.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 15016,
+          "sha256": "a6ba4635706686d24264d580493e7d43c298594b67c3ddad0e6af6167129185c"
+        },
+        {
+          "file": "drawers-1050-1d91917372df94f9.webp",
+          "width": 1050,
+          "height": 700,
+          "bytes": 53270,
+          "sha256": "1d91917372df94f903118bf95b555a4d80f6186e99c7f4832dada986d0d74206"
+        }
+      ]
+    },
+    "prints": {
+      "variants": [
+        {
+          "file": "prints-480-bf0e0c0229f6fc0c.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 18144,
+          "sha256": "bf0e0c0229f6fc0c13670be587eb6520ee394925210327d0c5bd866a89c826f6"
+        },
+        {
+          "file": "prints-1050-a1375ac8ab51a256.webp",
+          "width": 1050,
+          "height": 700,
+          "bytes": 73408,
+          "sha256": "a1375ac8ab51a256fdbd96a439bfe40df2ddf2909dd34f06a9a1f731ba3a8253"
+        }
+      ]
+    },
+    "window": {
+      "variants": [
+        {
+          "file": "window-480-9f707d26d5da4a3a.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 21686,
+          "sha256": "9f707d26d5da4a3aa7b471da0a85b3b71d383aecc10feaf7fa7bb5a923c6f33e"
+        },
+        {
+          "file": "window-1280-b852ea86e87f80bb.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 110898,
+          "sha256": "b852ea86e87f80bb5a7359afa46ebd19dd52058c957ffa3da7881f2dfcd980a5"
+        },
+        {
+          "file": "window-1680-cebe021b0eb25d75.webp",
+          "width": 1680,
+          "height": 1120,
+          "bytes": 169804,
+          "sha256": "cebe021b0eb25d7521f99d8b60ced1fa48e38f2efd4dc6bab5e86f836336b568"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+---
+import {stamp,dateISO,pathOf,type Post} from '../lib/blog'
+interface Props {posts:Post[];byYear?:boolean}
+const {posts,byYear=false}=Astro.props
+---
+<div class="entries">
+  {posts.map((post,i)=><Fragment>
+    {byYear&&(!i||posts[i-1].data.date.getUTCFullYear()!==post.data.date.getUTCFullYear())&&<h2 class="year">{post.data.date.getUTCFullYear()}</h2>}
+    <a class="entry" href={pathOf(post)}>
+      <time datetime={dateISO(post.data.date)}>{stamp(post.data.date)}</time>
+      <h3 lang={post.data.lang}>{post.data.title}</h3>
+      <span>{post.data.topic}</span>
+    </a>
+  </Fragment>)}
+</div>

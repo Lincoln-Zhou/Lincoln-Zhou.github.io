@@ -1,0 +1,10 @@
+---
+import {photo} from '../lib/images'
+import type { Post } from '../lib/blog'
+interface Props{post:Post; priority?:boolean}
+const {post,priority=false}=Astro.props
+const img=photo(post.data.cover!)
+---
+<img src={img.src} width={img.width} height={img.height} alt={post.data.coverAlt} srcset={img.srcset}
+  sizes={priority?'(max-width:800px) 91vw, min(57vw,860px)':'(max-width:620px) 91vw,(max-width:970px) 45vw, min(29vw,426px)'}
+  loading={priority?'eager':'lazy'} decoding="async" fetchpriority={priority?'high':undefined}/>

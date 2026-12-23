@@ -1,0 +1,29 @@
+{
+  "name": "lincoln-zhou-journal",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/verify.mjs",
+    "preview": "astro preview",
+    "photos": "node --env-file-if-exists=.env.local scripts/photos.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "@astrojs/mdx": "8.2.1",
+    "photoswipe": "5.4.4",
+    "sharp": "^0.35.0",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "3.1196.0"
+  }
+}
