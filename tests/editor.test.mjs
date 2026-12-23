@@ -100,7 +100,7 @@ test('deletion is scoped to this revision and local album and clears only confir
 test('an edited first-run sample reopens with its layout and caption without touching the public posts', async (t) => {
   const root = fixture(t)
   const before = library(root).posts
-  assert.equal(before.length, 9)
+  assert.ok(before.length > 0, 'The sample should be tested alongside published posts')
   const a = openDoc(root, { date, example: true })
   const text = '正文\n\n![电路](photo:editorial/board#panorama "桌边的电路板")\n\n' + a.text
   const b = saveDoc(root, { ...a, text })

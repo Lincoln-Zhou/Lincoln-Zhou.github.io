@@ -116,4 +116,4 @@ npm run deploy
 
 ## 旧站兼容
 
-9 篇旧文保留原路径、标题锚点、Atom ID 和 Disqus 讨论串地址。订阅链接和文章分享地址使用新域名。原有插图仍在 `/images/`。点击文章底部的评论按钮才会载入旧站的 Disqus。原 Universal Analytics 代码未启用。旧文封面摄影署名见[关于页](https://blog.lincolnzhou.us/about/)，字体及组件许可证见 [public/licenses](public/licenses)。
+保留的 4 篇旧文沿用原路径、标题锚点、Atom ID 和 Disqus 讨论串地址。订阅链接和文章分享地址使用新域名。原有插图仍在 `/images/`。点击文章底部的评论按钮才会载入旧站的 Disqus。原 Universal Analytics 代码未启用。旧文封面摄影署名见[关于页](https://blog.lincolnzhou.us/about/)，字体及组件许可证见 [public/licenses](public/licenses)。

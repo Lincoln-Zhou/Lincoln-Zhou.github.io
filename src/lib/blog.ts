@@ -9,11 +9,6 @@ export const pathOf=(post:Post)=>'/'+encodeURIComponent(post.data.slug)+'/'
 // Only posts published before the domain move have these identifiers.
 export const feedId='https://lincoln-zhou.github.io/'
 const originalSlugs=new Set([
-  'About-This-Blog',
-  'The-Basics-of-Building-a-Blog',
-  'Customize-the-Blog',
-  'Add-Advanced-Features-to-the-Blog',
-  'Choosing-a-Mac-Laptop-in-2020',
   'Steam转区教程(2020年8月)',
   'Install-ROS-on-Ubuntu-20.04.3',
   'Batch-Download-Image-Data-From-Pinterest',
