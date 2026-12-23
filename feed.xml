@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://lincoln-zhou.github.io/</id><title>Lincoln Zhou</title>
-    <link rel="self" href="https://lincoln-zhou.github.io/feed.xml"/>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/"/>
+    <link rel="self" href="https://blog.lincolnzhou.us/feed.xml"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/"/>
     <updated>2022-10-24T00:00:00.000Z</updated>
     <entry>
     <title>Download Reddit Saved Posts</title><id>https://lincoln-zhou.github.io/Download-Reddit-Saved-Posts</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/Download-Reddit-Saved-Posts/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/Download-Reddit-Saved-Posts/"/>
     <published>2022-10-24T00:00:00.000Z</published><updated>2022-10-24T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>A short walkthrough of using the BDFR command line to save a local copy of Reddit bookmarks.</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/Download-Reddit-Saved-Posts/">&lt;p&gt;When using the Reddit social media platform, we would sometimes save a post to view it later on. As time goes by, there could be quite a few posts saved. To view all of them in a more efficient manner, we can download them to our local disks, and here comes the method introduced today.&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/Download-Reddit-Saved-Posts/">&lt;p&gt;When using the Reddit social media platform, we would sometimes save a post to view it later on. As time goes by, there could be quite a few posts saved. To view all of them in a more efficient manner, we can download them to our local disks, and here comes the method introduced today.&lt;/p&gt;
 &lt;p&gt;First, install the &lt;a href=&quot;https://github.com/aliparlakci/bulk-downloader-for-reddit&quot;&gt;bulk-downloader-for-reddit&lt;/a&gt; library. It is written in Python, so the most convenient way is to use pip:&lt;/p&gt;
 &lt;pre class=&quot;astro-code github-dark&quot; style=&quot;background-color:#24292e;color:#e1e4e8; overflow-x: auto;&quot; tabindex=&quot;0&quot; data-language=&quot;plaintext&quot;&gt;&lt;code&gt;&lt;span class=&quot;line&quot;&gt;&lt;span&gt;pip install bdfr&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Then, what we need to do is using the CLI interface to start the downloading. But before that, we need to initiate the authorization step, to make the program able to access our Reddit account.&lt;/p&gt;
@@ -27,10 +27,10 @@
   </entry>
 <entry>
     <title>Batch-Download Image Data From Pinterest</title><id>https://lincoln-zhou.github.io/Batch-Download-Image-Data-From-Pinterest</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/Batch-Download-Image-Data-From-Pinterest/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/Batch-Download-Image-Data-From-Pinterest/"/>
     <published>2022-08-14T00:00:00.000Z</published><updated>2022-08-14T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>Downloading an entire Pinterest board with gallery-dl from the command line.</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/Batch-Download-Image-Data-From-Pinterest/">&lt;p&gt;&lt;a href=&quot;https://www.pinterest.com/&quot;&gt;Pinterest&lt;/a&gt; is a popular image-based social platform. It provides a feature named ‘Collection’, where multiple images can be put together to make an album, making finding multiple images of the same topic much easier.&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/Batch-Download-Image-Data-From-Pinterest/">&lt;p&gt;&lt;a href=&quot;https://www.pinterest.com/&quot;&gt;Pinterest&lt;/a&gt; is a popular image-based social platform. It provides a feature named ‘Collection’, where multiple images can be put together to make an album, making finding multiple images of the same topic much easier.&lt;/p&gt;
 &lt;p&gt;Under some scenarios, we may want to download all the images present in a collection. For example, we may need images in the ‘Flower’ collection fetched to train a neural network. However, Pinterest doesn’t have such feature, and to make things worse, most functions on this website require user login, adding to the difficulty of making a crawler from scratch.&lt;/p&gt;
 &lt;p&gt;Here I demonstrate using the &lt;a href=&quot;https://github.com/mikf/gallery-dl&quot;&gt;gallery-dl&lt;/a&gt; library to solve this task. Generally speaking, it has the following advantages:&lt;/p&gt;
 &lt;ul&gt;
@@ -51,10 +51,10 @@
   </entry>
 <entry>
     <title>Install ROS on Ubuntu 20.04.3</title><id>https://lincoln-zhou.github.io/Install-ROS-on-Ubuntu-20.04.3</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/Install-ROS-on-Ubuntu-20.04.3/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/Install-ROS-on-Ubuntu-20.04.3/"/>
     <published>2022-01-15T00:00:00.000Z</published><updated>2022-01-15T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>Installing ROS Noetic on Ubuntu 20.04.3 and troubleshooting the most common setup errors.</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/Install-ROS-on-Ubuntu-20.04.3/">&lt;p&gt;ROS is a fundamental library to bridge SLAM systems with real world vehicle applications. This article briefly explains the overall installation process, as well as proposing solutions to some common errors during installation.&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/Install-ROS-on-Ubuntu-20.04.3/">&lt;p&gt;ROS is a fundamental library to bridge SLAM systems with real world vehicle applications. This article briefly explains the overall installation process, as well as proposing solutions to some common errors during installation.&lt;/p&gt;
 &lt;p&gt;Here, we install ROS Noetic Ninjemys on Ubuntu 20.04.3, the overall process is the same for older visions. Please refer to &lt;a href=&quot;http://wiki.ros.org/ROS/Installation&quot;&gt;ROS Official Wiki&lt;/a&gt; for more details.&lt;/p&gt;
 &lt;h2 id=&quot;some-setup-before-installation&quot;&gt;Some Setup Before Installation&lt;/h2&gt;
 &lt;ul&gt;
@@ -157,10 +157,10 @@
   </entry>
 <entry>
     <title>Steam转区教程(2020年8月)</title><id>https://lincoln-zhou.github.io/Steam%E8%BD%AC%E5%8C%BA%E6%95%99%E7%A8%8B(2020%E5%B9%B48%E6%9C%88)</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/Steam%E8%BD%AC%E5%8C%BA%E6%95%99%E7%A8%8B(2020%E5%B9%B48%E6%9C%88)/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/Steam%E8%BD%AC%E5%8C%BA%E6%95%99%E7%A8%8B(2020%E5%B9%B48%E6%9C%88)/"/>
     <published>2020-08-10T00:00:00.000Z</published><updated>2020-08-10T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>2020 年夏天关于 Steam 商店地区变更的记录、操作体验与当时的注意事项。</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/Steam%E8%BD%AC%E5%8C%BA%E6%95%99%E7%A8%8B(2020%E5%B9%B48%E6%9C%88)/">&lt;p&gt;在2020年7月末，Valve更新了Steam商店的转区规则，转区在一定程度上变得更为复杂。本文将围绕转区前后给出一定的建议，并介绍一种当前（2020年8月初）仍然可用的转区方案。&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/Steam%E8%BD%AC%E5%8C%BA%E6%95%99%E7%A8%8B(2020%E5%B9%B48%E6%9C%88)/">&lt;p&gt;在2020年7月末，Valve更新了Steam商店的转区规则，转区在一定程度上变得更为复杂。本文将围绕转区前后给出一定的建议，并介绍一种当前（2020年8月初）仍然可用的转区方案。&lt;/p&gt;
 &lt;p&gt;事先声明，转区&lt;strong&gt;理论上&lt;/strong&gt;讲存在着上至红信（帐户封禁）的风险，且本文存在着一些未经官方证实的推测，根据本文对自身Steam帐户进行操作而产生的一切风险请自行承担。由于本人仅仅实际操作过国区转美区，故本文主要讨论转向美区的方案。&lt;/p&gt;
 &lt;h2 id=&quot;为什么要转区&quot;&gt;为什么要转区&lt;/h2&gt;
 &lt;p&gt;在转区还没有被如此严格的限制之时，转区的主要目的是前往低价区购买游戏。诸如俄罗斯区、阿根廷区等游戏价格相对来说要比国区低不少（尽管就在最近低价区部分游戏迎来了一波涨价，游戏厂商不傻）。然而相对于美区等区域，国区游戏的价格实际上已经相当便宜，因此在之前，转区并无多大必要。&lt;/p&gt;
@@ -214,10 +214,10 @@
   </entry>
 <entry>
     <title>Choosing a Mac Laptop in 2020</title><id>https://lincoln-zhou.github.io/Choosing-a-Mac-Laptop-in-2020</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/Choosing-a-Mac-Laptop-in-2020/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/Choosing-a-Mac-Laptop-in-2020/"/>
     <published>2020-07-15T00:00:00.000Z</published><updated>2020-07-15T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>A look at the MacBook lineup in 2020, from weight and screen size to price and performance.</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/Choosing-a-Mac-Laptop-in-2020/">&lt;p&gt;Currently Mac laptop has a relatively sophisticated line-up, each intended for different needs. In this post, we briefly talk about whether you should buy a Mac and which Mac laptop to choose from.&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/Choosing-a-Mac-Laptop-in-2020/">&lt;p&gt;Currently Mac laptop has a relatively sophisticated line-up, each intended for different needs. In this post, we briefly talk about whether you should buy a Mac and which Mac laptop to choose from.&lt;/p&gt;
 &lt;h2 id=&quot;consider-these-before-choosing-a-mac&quot;&gt;Consider These Before Choosing a Mac&lt;/h2&gt;
 &lt;h3 id=&quot;your-budget&quot;&gt;Your Budget&lt;/h3&gt;
 &lt;p&gt;&lt;strong&gt;Mac is expensive&lt;/strong&gt;. Generally, Mac costs about 1.5~3 times the price of a similar Windows laptop. You should think twice if your money isn’t that sufficient.&lt;/p&gt;
@@ -256,10 +256,10 @@
   </entry>
 <entry>
     <title>Add Advanced Features to the Blog</title><id>https://lincoln-zhou.github.io/Add-Advanced-Features-to-the-Blog</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/Add-Advanced-Features-to-the-Blog/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/Add-Advanced-Features-to-the-Blog/"/>
     <published>2020-07-03T00:00:00.000Z</published><updated>2020-07-03T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>Setting up Disqus and Google Analytics on a Jekyll blog.</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/Add-Advanced-Features-to-the-Blog/">&lt;p&gt;This post introduces two advanced features already implemented in jekyll framework: DISQUS and Google Analytics.&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/Add-Advanced-Features-to-the-Blog/">&lt;p&gt;This post introduces two advanced features already implemented in jekyll framework: DISQUS and Google Analytics.&lt;/p&gt;
 &lt;p&gt;After reading this, you’ll learn about:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Using DISQUS comment system to interact with your blog readers&lt;/li&gt;
@@ -289,10 +289,10 @@
   </entry>
 <entry>
     <title>Customize the Blog</title><id>https://lincoln-zhou.github.io/Customize-the-Blog</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/Customize-the-Blog/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/Customize-the-Blog/"/>
     <published>2020-07-02T00:00:00.000Z</published><updated>2020-07-02T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>Adding images, a favicon and custom pages to a Jekyll Now blog.</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/Customize-the-Blog/">&lt;p&gt;This post introduces how to make the blog looks more decent.&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/Customize-the-Blog/">&lt;p&gt;This post introduces how to make the blog looks more decent.&lt;/p&gt;
 &lt;p&gt;After reading this, you will learn how to:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Customize your blog’s name and description shown in web browser&lt;/li&gt;
@@ -333,10 +333,10 @@
   </entry>
 <entry>
     <title>The Basics of Building a Blog</title><id>https://lincoln-zhou.github.io/The-Basics-of-Building-a-Blog</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/The-Basics-of-Building-a-Blog/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/The-Basics-of-Building-a-Blog/"/>
     <published>2020-07-01T00:00:00.000Z</published><updated>2020-07-01T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>从注册 GitHub 账号到发布第一篇文章，记录这个博客最初是怎样用 Jekyll 和 GitHub Pages 搭起来的。</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/The-Basics-of-Building-a-Blog/">&lt;p&gt;In this post, I will briefly introduce ways to bulid a free personal blog using GitHub Pages and jekyll framework.&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/The-Basics-of-Building-a-Blog/">&lt;p&gt;In this post, I will briefly introduce ways to bulid a free personal blog using GitHub Pages and jekyll framework.&lt;/p&gt;
 &lt;p&gt;Follow the steps, and you will:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;Learn the basics about GitHub Pages and jekyll framework&lt;/li&gt;
@@ -376,10 +376,10 @@
   </entry>
 <entry>
     <title>About This Blog</title><id>https://lincoln-zhou.github.io/About-This-Blog</id>
-    <link rel="alternate" href="https://lincoln-zhou.github.io/About-This-Blog/"/>
+    <link rel="alternate" href="https://blog.lincolnzhou.us/About-This-Blog/"/>
     <published>2020-06-28T00:00:00.000Z</published><updated>2020-06-28T00:00:00.000Z</updated>
     <author><name>Lincoln Zhou</name></author><summary>Why I started this blog, the subjects I write about, and how to reach me.</summary>
-    <content type="html" xml:base="https://lincoln-zhou.github.io/About-This-Blog/">&lt;p&gt;A brief introduction to the purpose of this blog&lt;/p&gt;
+    <content type="html" xml:base="https://blog.lincolnzhou.us/About-This-Blog/">&lt;p&gt;A brief introduction to the purpose of this blog&lt;/p&gt;
 &lt;h2 id=&quot;introduction&quot;&gt;Introduction&lt;/h2&gt;
 &lt;p&gt;This blog is a place to share my personal ideas and perspectives. I write articles on programming, Apple ecosystem, hardware and so on.&lt;/p&gt;
 &lt;p&gt;This is a technical blog, all posts here focus on technology, nothing else.&lt;/p&gt;
