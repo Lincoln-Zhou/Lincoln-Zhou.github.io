@@ -1,0 +1,997 @@
+{
+  "base": "https://img.lincolnzhou.us/photographs/roll-e0dc6a01ed",
+  "photos": {
+    "DSC-3927": {
+      "variants": [
+        {
+          "file": "DSC-3927-480-85376b3e4720228b.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 4338,
+          "sha256": "85376b3e4720228be9d9ea8a3b2fba6475ad2cb6554b3ea4b24a8634091107db"
+        },
+        {
+          "file": "DSC-3927-1280-5a97c997c8b89830.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 20446,
+          "sha256": "5a97c997c8b898306c9534b1f825ffc8342c57108aa826c47b25f546eec066fa"
+        },
+        {
+          "file": "DSC-3927-1920-df3099d457518548.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 49168,
+          "sha256": "df3099d45751854816368eafad05bd7fc969ebcdf7af24b373da6e98cde98fc0"
+        },
+        {
+          "file": "DSC-3927-2880-2668ec4ff18ddd8c.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 142926,
+          "sha256": "2668ec4ff18ddd8ca595e4894aceee05cde4b301b82d92a254718c802c501320"
+        }
+      ]
+    },
+    "IMG-9823": {
+      "variants": [
+        {
+          "file": "IMG-9823-480-bd6c56b8d6d1be7d.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 17160,
+          "sha256": "bd6c56b8d6d1be7dd9d2434f806bb830bc2e596ef78ddae5a20aefcdb8861a6f"
+        },
+        {
+          "file": "IMG-9823-1280-e2a3d1b48185503a.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 91192,
+          "sha256": "e2a3d1b48185503a200e0d09d7aa1ba6aadcd67bd837261b18cb1c92f8d9ac2a"
+        },
+        {
+          "file": "IMG-9823-1920-c487a233efc81d06.webp",
+          "width": 1920,
+          "height": 1440,
+          "bytes": 197708,
+          "sha256": "c487a233efc81d065cd885b393b5a64a35a2364916244099152d03635cf54805"
+        },
+        {
+          "file": "IMG-9823-2048-ecbb5123bb9b1fc7.webp",
+          "width": 2048,
+          "height": 1536,
+          "bytes": 218698,
+          "sha256": "ecbb5123bb9b1fc75d6d0edc791300990fa202ab19973cd3f0863a26aca908db"
+        }
+      ]
+    },
+    "IMG-9820": {
+      "variants": [
+        {
+          "file": "IMG-9820-480-3dad86d3396bddf6.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 13064,
+          "sha256": "3dad86d3396bddf61b79bf7c462a874a0488edd686a4b860ed5a62e9888f3c42"
+        },
+        {
+          "file": "IMG-9820-1280-437b88a937f841a1.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 78030,
+          "sha256": "437b88a937f841a1ad77bbe7db3893034f9313081d3dcbb98198799731b324a2"
+        },
+        {
+          "file": "IMG-9820-1920-c3b2a071751d6afe.webp",
+          "width": 1920,
+          "height": 1440,
+          "bytes": 193576,
+          "sha256": "c3b2a071751d6afe9040e3ecb6f75d0aba8557807feaba211c5bb15d53a96e61"
+        },
+        {
+          "file": "IMG-9820-2048-a7fa55bb3e7a9834.webp",
+          "width": 2048,
+          "height": 1536,
+          "bytes": 214718,
+          "sha256": "a7fa55bb3e7a9834f172d96624d8f34577fe97bd11f04b2d4d6dadaf2dfa5367"
+        }
+      ]
+    },
+    "IMG-9826": {
+      "variants": [
+        {
+          "file": "IMG-9826-480-f19b7f448c4d1f91.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 20162,
+          "sha256": "f19b7f448c4d1f913c2e3b92de8492950f7bbf72557b7e2e51ee569553a086e6"
+        },
+        {
+          "file": "IMG-9826-1280-61f490cf0af68ce8.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 94230,
+          "sha256": "61f490cf0af68ce8007cc647a690a225eaeb99a7406eeaa76b4917c23cca417d"
+        },
+        {
+          "file": "IMG-9826-1920-873b6f0cc6fc84b8.webp",
+          "width": 1920,
+          "height": 1440,
+          "bytes": 186300,
+          "sha256": "873b6f0cc6fc84b817f7b67dfcc2e9f4d998e3b3db5126f7e0e858eba56f0ad5"
+        },
+        {
+          "file": "IMG-9826-2048-12e16787d29d5be3.webp",
+          "width": 2048,
+          "height": 1536,
+          "bytes": 209248,
+          "sha256": "12e16787d29d5be31e6cec278b3efc7f52e3f572871567f9533dca1c83d02fea"
+        }
+      ]
+    },
+    "DSC-3496": {
+      "variants": [
+        {
+          "file": "DSC-3496-480-7fef9d9627633558.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 13388,
+          "sha256": "7fef9d9627633558db016396c8c96fc966f3f16cbde39d4dddd080d017c1ae24"
+        },
+        {
+          "file": "DSC-3496-1280-36af0f423a9a1084.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 89686,
+          "sha256": "36af0f423a9a1084057aaa3ca230a09dfbd5ebd5edc645d59476580a9259f94a"
+        },
+        {
+          "file": "DSC-3496-1920-f497415670b734d3.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 342300,
+          "sha256": "f497415670b734d39201ff5a6d41cac1db4062c8c7c41ab78928e6e253293a05"
+        },
+        {
+          "file": "DSC-3496-2880-82d7d105c88cb7f5.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 1087478,
+          "sha256": "82d7d105c88cb7f57ffe842658dab041ee9467da6746b4d4915657e0f6d89478"
+        }
+      ]
+    },
+    "DSC-3506": {
+      "variants": [
+        {
+          "file": "DSC-3506-480-6b1bb85e3808c866.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 9212,
+          "sha256": "6b1bb85e3808c86686b7a150f1f9b5ddc56a456d5d44c85a4ee64abd57114785"
+        },
+        {
+          "file": "DSC-3506-1280-e39d389fa3981bee.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 45354,
+          "sha256": "e39d389fa3981beed49a563bea7989420352bedb6d6b41140443a5b2ecc73bae"
+        },
+        {
+          "file": "DSC-3506-1920-335e528f14d2610e.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 147040,
+          "sha256": "335e528f14d2610ef88bf21442de011d2fb61a6e0f1766ac45bfdf47deec1e23"
+        },
+        {
+          "file": "DSC-3506-2880-e92007ba3e60f123.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 519966,
+          "sha256": "e92007ba3e60f123cc84202c019622145733b3eb4f59e642e490f568e26417f9"
+        }
+      ]
+    },
+    "DSC-3522": {
+      "variants": [
+        {
+          "file": "DSC-3522-480-11abe6a5a28b1c8f.webp",
+          "width": 480,
+          "height": 323,
+          "bytes": 27778,
+          "sha256": "11abe6a5a28b1c8ffe85ef7e489b37771ce86c296c5d4498362f8b4e9118a734"
+        },
+        {
+          "file": "DSC-3522-1280-79eaf3216b5a8758.webp",
+          "width": 1280,
+          "height": 861,
+          "bytes": 161502,
+          "sha256": "79eaf3216b5a8758da12cce0004b4fbea2fbb1dd98fa89c08c390a15109eefbb"
+        },
+        {
+          "file": "DSC-3522-1920-d33934c81460376e.webp",
+          "width": 1920,
+          "height": 1292,
+          "bytes": 490924,
+          "sha256": "d33934c81460376e06d9c1f1c598f6c748391967d306a32563d1c72540237379"
+        },
+        {
+          "file": "DSC-3522-2880-67b2f89a48cff29e.webp",
+          "width": 2880,
+          "height": 1938,
+          "bytes": 1338798,
+          "sha256": "67b2f89a48cff29e649015ddb9ea673e8f6be90a0f08accd9a3ef72865e68776"
+        }
+      ]
+    },
+    "DSC-3568": {
+      "variants": [
+        {
+          "file": "DSC-3568-480-6e48ce5c67838c44.webp",
+          "width": 480,
+          "height": 267,
+          "bytes": 4464,
+          "sha256": "6e48ce5c67838c4424eaa08f48b5bc0ddd3dccba38365769acc8fe0d89884c53"
+        },
+        {
+          "file": "DSC-3568-1280-93fb816af55c6b4f.webp",
+          "width": 1280,
+          "height": 713,
+          "bytes": 21792,
+          "sha256": "93fb816af55c6b4f64ea28b54a481c5cbc1f23e6b1f59fe97a910a7f7441935e"
+        },
+        {
+          "file": "DSC-3568-1920-366a77fa73911a3c.webp",
+          "width": 1920,
+          "height": 1069,
+          "bytes": 95254,
+          "sha256": "366a77fa73911a3c3912a74fabb666188407e43089883addc8ae09c8f8888bab"
+        },
+        {
+          "file": "DSC-3568-2880-a788551c5ab2f83f.webp",
+          "width": 2880,
+          "height": 1604,
+          "bytes": 415600,
+          "sha256": "a788551c5ab2f83f256244d87d36d5487c6fda956417262d417eda3e002dd73b"
+        }
+      ]
+    },
+    "DSC-3652": {
+      "variants": [
+        {
+          "file": "DSC-3652-480-7b681db97991aa48.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 7362,
+          "sha256": "7b681db97991aa48752a89deeff5d2e7ea0d6180e2bf1afc94bf6be378f166c2"
+        },
+        {
+          "file": "DSC-3652-1280-5aa9bc45d58044da.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 34384,
+          "sha256": "5aa9bc45d58044dafff307b30081c849c7b14b71eada1e2c9b3397f906da508a"
+        },
+        {
+          "file": "DSC-3652-1920-a03f09228b18ccef.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 79650,
+          "sha256": "a03f09228b18ccef271634765108faa495dc811392ea893f3cf02270af0634ff"
+        },
+        {
+          "file": "DSC-3652-2880-5fde013837c03a58.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 229008,
+          "sha256": "5fde013837c03a5880ce0707bc31d36c652f646f4a0e45e9127eb3d9cc1a52fd"
+        }
+      ]
+    },
+    "DSC-3847": {
+      "variants": [
+        {
+          "file": "DSC-3847-480-a68cfabe541eac01.webp",
+          "width": 480,
+          "height": 338,
+          "bytes": 4638,
+          "sha256": "a68cfabe541eac019f426056ef6c69d6100a819e409c8075d5fd0149fad8e5b8"
+        },
+        {
+          "file": "DSC-3847-1280-f39f5d1d745aaaf5.webp",
+          "width": 1280,
+          "height": 902,
+          "bytes": 21566,
+          "sha256": "f39f5d1d745aaaf5f1f65fa4759dedd7177a5b60e68e16d1fab94903681553af"
+        },
+        {
+          "file": "DSC-3847-1920-8827e2c01d1bf6f4.webp",
+          "width": 1920,
+          "height": 1354,
+          "bytes": 48850,
+          "sha256": "8827e2c01d1bf6f489a5115a754ef271a0796b64566baa94db7f6e717a83799f"
+        },
+        {
+          "file": "DSC-3847-2880-cfba121fcc7681ca.webp",
+          "width": 2880,
+          "height": 2031,
+          "bytes": 99940,
+          "sha256": "cfba121fcc7681ca02a2e46603c3f58c2493cffafc216f08f1625d11afff36f8"
+        }
+      ]
+    },
+    "DSC-3850": {
+      "variants": [
+        {
+          "file": "DSC-3850-480-1f1f6f4f61c0a17c.webp",
+          "width": 480,
+          "height": 406,
+          "bytes": 5996,
+          "sha256": "1f1f6f4f61c0a17cc5279297294e52094781265f9ec3aaf8328d8a75be58b41e"
+        },
+        {
+          "file": "DSC-3850-1280-2878347b18e1299e.webp",
+          "width": 1280,
+          "height": 1084,
+          "bytes": 28440,
+          "sha256": "2878347b18e1299eeaacec82a9747a4d545da81ba473493c23f5b5999210aac9"
+        },
+        {
+          "file": "DSC-3850-1920-50a77884333c8da9.webp",
+          "width": 1920,
+          "height": 1626,
+          "bytes": 68216,
+          "sha256": "50a77884333c8da9a73e0b11496f404746ec3ea0606febc70ffa0ab5d17a56a3"
+        },
+        {
+          "file": "DSC-3850-2880-27b4da4e58eb2a40.webp",
+          "width": 2880,
+          "height": 2438,
+          "bytes": 178492,
+          "sha256": "27b4da4e58eb2a400587242e21ccc843c7c53b13676f83144cfd6e2e74b4f7bb"
+        }
+      ]
+    },
+    "DSC-3906": {
+      "variants": [
+        {
+          "file": "DSC-3906-480-fcf3087e4396ad2a.webp",
+          "width": 480,
+          "height": 324,
+          "bytes": 7802,
+          "sha256": "fcf3087e4396ad2a203f74e3c3de4193cc4526a6c680c20bb6a89447649af1ce"
+        },
+        {
+          "file": "DSC-3906-1280-53e14b1e9ff3d260.webp",
+          "width": 1280,
+          "height": 865,
+          "bytes": 35528,
+          "sha256": "53e14b1e9ff3d2604754a70d5ea20f91fce16e0d7e7fd9eba24b5ebddd0af7e6"
+        },
+        {
+          "file": "DSC-3906-1920-2eebd42e3a8978f8.webp",
+          "width": 1920,
+          "height": 1298,
+          "bytes": 96172,
+          "sha256": "2eebd42e3a8978f8d861f06f53b291e3daec0b1e762d63f03f5625b4113c3063"
+        },
+        {
+          "file": "DSC-3906-2880-66fcec44fa7ac088.webp",
+          "width": 2880,
+          "height": 1947,
+          "bytes": 265778,
+          "sha256": "66fcec44fa7ac0884eb3c1e1d2a98dcabcb90bcf724d391bfdcbf0eb08ac6e4f"
+        }
+      ]
+    },
+    "DSC-3938": {
+      "variants": [
+        {
+          "file": "DSC-3938-480-125755bf9ec50115.webp",
+          "width": 480,
+          "height": 275,
+          "bytes": 5468,
+          "sha256": "125755bf9ec50115248c8681e0e5321b08e39d1da5cf8d8b553ed7d5159b5844"
+        },
+        {
+          "file": "DSC-3938-1280-ed2c09069b018103.webp",
+          "width": 1280,
+          "height": 734,
+          "bytes": 25182,
+          "sha256": "ed2c09069b01810310bf56ceeb3b88e0fe390d333f7b8232afc069c9ec469e9b"
+        },
+        {
+          "file": "DSC-3938-1920-3f2611c32f77336f.webp",
+          "width": 1920,
+          "height": 1100,
+          "bytes": 57960,
+          "sha256": "3f2611c32f77336f36ba104697daeb8154d88490b610e3a88bed88d09e0cdc3a"
+        },
+        {
+          "file": "DSC-3938-2880-0a42eece89103c5c.webp",
+          "width": 2880,
+          "height": 1650,
+          "bytes": 144896,
+          "sha256": "0a42eece89103c5c330201d0748f7dbbbf568838158447f22bd9b9a77096688d"
+        }
+      ]
+    },
+    "DSC-4030": {
+      "variants": [
+        {
+          "file": "DSC-4030-480-a573babca5ddcc98.webp",
+          "width": 371,
+          "height": 480,
+          "bytes": 3770,
+          "sha256": "a573babca5ddcc98eac23cea5091d2e7e985f1b7ecc47875ebed322fc7ab9f7b"
+        },
+        {
+          "file": "DSC-4030-1280-6b6d18056f5ddbab.webp",
+          "width": 990,
+          "height": 1280,
+          "bytes": 22120,
+          "sha256": "6b6d18056f5ddbab58af0f1558bc63beee20a668c3f3aaa9ba3d583ed81e504d"
+        },
+        {
+          "file": "DSC-4030-1920-ffca8e03b83f9cd1.webp",
+          "width": 1485,
+          "height": 1920,
+          "bytes": 145082,
+          "sha256": "ffca8e03b83f9cd169f37057185ada42c5c0cc0c20fc8bb376b239c4f0792788"
+        },
+        {
+          "file": "DSC-4030-2880-61d4803ca3c517ec.webp",
+          "width": 2227,
+          "height": 2880,
+          "bytes": 371170,
+          "sha256": "61d4803ca3c517ec7d35e63714173113566050173ed1533cff6c903f3d5270d9"
+        }
+      ]
+    },
+    "DSC-4179": {
+      "variants": [
+        {
+          "file": "DSC-4179-480-c5cede440696c48e.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 4754,
+          "sha256": "c5cede440696c48ef9b649afe7586b7a9b5f6e15902caa250849ca1fe8642249"
+        },
+        {
+          "file": "DSC-4179-1280-de490eb4f30f63fe.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 22294,
+          "sha256": "de490eb4f30f63fe30631aab048bc292eac7ec27af0d7e2845d6e42558b82270"
+        },
+        {
+          "file": "DSC-4179-1920-ebbd28f1cfde4db4.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 50420,
+          "sha256": "ebbd28f1cfde4db42139370dcc50046c01d6c5e9016ca91eee919cf7640a5b01"
+        },
+        {
+          "file": "DSC-4179-2880-576d59f592af3daa.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 135988,
+          "sha256": "576d59f592af3daa7400854f34a881f922dfbf85377cab2926dead95ea247908"
+        }
+      ]
+    },
+    "DSC-4201": {
+      "variants": [
+        {
+          "file": "DSC-4201-480-f8b4e9741b1b8618.webp",
+          "width": 480,
+          "height": 310,
+          "bytes": 2736,
+          "sha256": "f8b4e9741b1b8618b9b6d551a82933aded717b073bc3f48ecf9bd799872f9a4f"
+        },
+        {
+          "file": "DSC-4201-1280-7d58238841aead38.webp",
+          "width": 1280,
+          "height": 826,
+          "bytes": 12730,
+          "sha256": "7d58238841aead383cde263a2a565407437f19adfac76077b982571198a59b8f"
+        },
+        {
+          "file": "DSC-4201-1920-2c98819e4b7d290a.webp",
+          "width": 1920,
+          "height": 1240,
+          "bytes": 29820,
+          "sha256": "2c98819e4b7d290a76f5815d26bdb4300fbd86d2d4f38b1da3d8a1ed1b1e045b"
+        },
+        {
+          "file": "DSC-4201-2880-1a7842c176788b88.webp",
+          "width": 2880,
+          "height": 1860,
+          "bytes": 67558,
+          "sha256": "1a7842c176788b88305afba36ca13bdfe782929b71fe4fe12cd057f84f2f6788"
+        }
+      ]
+    },
+    "DSC-4314": {
+      "variants": [
+        {
+          "file": "DSC-4314-480-a11212144da31425.webp",
+          "width": 455,
+          "height": 480,
+          "bytes": 3684,
+          "sha256": "a11212144da31425de1294c11da9ccefb7c032ed6bfdbe4b0362bdac493e5a06"
+        },
+        {
+          "file": "DSC-4314-1280-75f8f8ed92b49207.webp",
+          "width": 1214,
+          "height": 1280,
+          "bytes": 17326,
+          "sha256": "75f8f8ed92b49207045da79faf491d6bd241800a854c40aeb42f867b1f94ad9d"
+        },
+        {
+          "file": "DSC-4314-1920-04fad3ac37223c27.webp",
+          "width": 1821,
+          "height": 1920,
+          "bytes": 57764,
+          "sha256": "04fad3ac37223c27239d4880996d97cb6bd8b11d91ba4f65bcb9c87222e63b73"
+        },
+        {
+          "file": "DSC-4314-2880-17da957b8c23ca3b.webp",
+          "width": 2731,
+          "height": 2880,
+          "bytes": 189196,
+          "sha256": "17da957b8c23ca3bcc7d82dfea9e8a440f80a531fac8165e55f8559931429731"
+        }
+      ]
+    },
+    "DSC-3789": {
+      "variants": [
+        {
+          "file": "DSC-3789-480-d17c4238960dc9fc.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 7860,
+          "sha256": "d17c4238960dc9fc70b24e294855203812164e1906547e6f85376b9a31c177f0"
+        },
+        {
+          "file": "DSC-3789-1280-e4bf76bc2dcb4a5c.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 38226,
+          "sha256": "e4bf76bc2dcb4a5ce1417cab5ae61c8fabd5946a0c98f06e8069b3a944053519"
+        },
+        {
+          "file": "DSC-3789-1920-43091e2d9eea0aa0.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 84978,
+          "sha256": "43091e2d9eea0aa0f0a1ac5a242a3836f818cc1445a86970d9564d553506e0b9"
+        },
+        {
+          "file": "DSC-3789-2880-d7e9525c94bfdfbe.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 167544,
+          "sha256": "d7e9525c94bfdfbe8be0f48f8ef171987eaa49a500f685aa906572cc00902948"
+        }
+      ]
+    },
+    "DSC-4158": {
+      "variants": [
+        {
+          "file": "DSC-4158-480-2a61ab127ef8b376.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 7732,
+          "sha256": "2a61ab127ef8b376d36a7d54f8c901ef82851155576f593623fcf60ed0cd0f88"
+        },
+        {
+          "file": "DSC-4158-1280-21a7af06bb295f33.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 32972,
+          "sha256": "21a7af06bb295f33c88fa44a9ce95e0ac71e16cf91636179bb304b810875eddc"
+        },
+        {
+          "file": "DSC-4158-1920-04caf7f2008a7e77.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 70036,
+          "sha256": "04caf7f2008a7e77ace3c9373dd1748d112a9b56c9e2f0ed2b02f8170e46957e"
+        },
+        {
+          "file": "DSC-4158-2880-45cce1145195d851.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 140730,
+          "sha256": "45cce1145195d851472b464fe1b62645f027de3f56db547f7ab3e68f18f64e31"
+        }
+      ]
+    },
+    "DSC-4454": {
+      "variants": [
+        {
+          "file": "DSC-4454-480-654383b3e115c164.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 5714,
+          "sha256": "654383b3e115c1642d6fd5a80c26d6362df6051d0ecfd2dab568353d4ee8dbf7"
+        },
+        {
+          "file": "DSC-4454-1280-ddae739299973201.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 26608,
+          "sha256": "ddae73929997320137f3dcc8e121dc52eb63784e8842f4229b7a4c5c98d62c89"
+        },
+        {
+          "file": "DSC-4454-1920-c6710879683f210e.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 76710,
+          "sha256": "c6710879683f210e6bfbd9d37de17fac8724e0c734eb6ab5ab31bf66b4df6ead"
+        },
+        {
+          "file": "DSC-4454-2880-2f39f828f0fdab22.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 258582,
+          "sha256": "2f39f828f0fdab2237aa8a336f1ddaeadb44aababb86c3e6eede35cb01b2751e"
+        }
+      ]
+    },
+    "DSC-4512": {
+      "variants": [
+        {
+          "file": "DSC-4512-480-803929af7025f261.webp",
+          "width": 395,
+          "height": 480,
+          "bytes": 6120,
+          "sha256": "803929af7025f261d30fa726963bac979f5d2f7df4c7aa599fa9a22f3965d217"
+        },
+        {
+          "file": "DSC-4512-1280-3be98c75b270d27a.webp",
+          "width": 1054,
+          "height": 1280,
+          "bytes": 25944,
+          "sha256": "3be98c75b270d27a32a860597e4be14eb008cc6156c407d134f435ad3026f69a"
+        },
+        {
+          "file": "DSC-4512-1920-281e810272e2db47.webp",
+          "width": 1581,
+          "height": 1920,
+          "bytes": 74874,
+          "sha256": "281e810272e2db47289c8ec4535a8c7cb90b24f6ba7f96cf9d8422e2b2984de1"
+        },
+        {
+          "file": "DSC-4512-2880-657b1ac08bbd4d63.webp",
+          "width": 2371,
+          "height": 2880,
+          "bytes": 233902,
+          "sha256": "657b1ac08bbd4d63eb4e52851a0ba2f0786b0c0b88a7e77187d75b51329251bd"
+        }
+      ]
+    },
+    "DSC-4117": {
+      "variants": [
+        {
+          "file": "DSC-4117-480-ce8769c4de6c5e51.webp",
+          "width": 480,
+          "height": 346,
+          "bytes": 3640,
+          "sha256": "ce8769c4de6c5e51e0b8ed436014dc5bcb39a58436aca1423a47b4cc1cf887fe"
+        },
+        {
+          "file": "DSC-4117-1280-6b9643a7f526edb3.webp",
+          "width": 1280,
+          "height": 923,
+          "bytes": 17738,
+          "sha256": "6b9643a7f526edb31efe5e2fb0c7b9becaef1fcfa0cd0799e7a350c78fd4e5bb"
+        },
+        {
+          "file": "DSC-4117-1920-0451aa68bbcbc80d.webp",
+          "width": 1920,
+          "height": 1384,
+          "bytes": 42910,
+          "sha256": "0451aa68bbcbc80de040a7ac1e8608470f7af66bad8869d729f8e494f1ed5968"
+        },
+        {
+          "file": "DSC-4117-2880-d9cb93ceaa174ae6.webp",
+          "width": 2880,
+          "height": 2077,
+          "bytes": 115150,
+          "sha256": "d9cb93ceaa174ae60f6d6c83ba0965d1ee32246aef818d68b86653c9f742920a"
+        }
+      ]
+    },
+    "DSC-4613": {
+      "variants": [
+        {
+          "file": "DSC-4613-480-24441b65b52905a2.webp",
+          "width": 480,
+          "height": 348,
+          "bytes": 5840,
+          "sha256": "24441b65b52905a2173a9ba46d5e03f2090da95364be50f8e7ed792cfe11366a"
+        },
+        {
+          "file": "DSC-4613-1280-bc69d17585584c96.webp",
+          "width": 1280,
+          "height": 928,
+          "bytes": 27212,
+          "sha256": "bc69d17585584c96a3f08f49c5994500c9adc5a3066eae69947ce5d64b1e79fe"
+        },
+        {
+          "file": "DSC-4613-1920-d5d9b8c4bca9cce5.webp",
+          "width": 1920,
+          "height": 1392,
+          "bytes": 56968,
+          "sha256": "d5d9b8c4bca9cce50dd7a4031f4854f2f8bc3b0e174f3fa1154efd53a445cdb5"
+        },
+        {
+          "file": "DSC-4613-2880-c5bc4fa25b541745.webp",
+          "width": 2880,
+          "height": 2087,
+          "bytes": 115316,
+          "sha256": "c5bc4fa25b541745bf0147154f7fee9645f00db8809591aad80824631353ce10"
+        }
+      ]
+    },
+    "DSC-4619": {
+      "variants": [
+        {
+          "file": "DSC-4619-480-67f5ce1703730604.webp",
+          "width": 398,
+          "height": 480,
+          "bytes": 8942,
+          "sha256": "67f5ce1703730604934f54039ffb69aacbc4b2e0e6bf882dbd7e31198b74de52"
+        },
+        {
+          "file": "DSC-4619-1280-4991dee8391c4791.webp",
+          "width": 1063,
+          "height": 1280,
+          "bytes": 38056,
+          "sha256": "4991dee8391c47914d08a87d4293e148e2a380b1c403cdb41fe44c696e1e025b"
+        },
+        {
+          "file": "DSC-4619-1920-73307dbbe80e620c.webp",
+          "width": 1594,
+          "height": 1920,
+          "bytes": 85240,
+          "sha256": "73307dbbe80e620cedc199050462b9db10bb49543531f73cdd2e0b8f24e95353"
+        },
+        {
+          "file": "DSC-4619-2880-afc753d34cca0a05.webp",
+          "width": 2391,
+          "height": 2880,
+          "bytes": 190332,
+          "sha256": "afc753d34cca0a058524d8da69c4734ad45cd6f522f070536a6bf38cc0536ef7"
+        }
+      ]
+    },
+    "IMG-9818": {
+      "variants": [
+        {
+          "file": "IMG-9818-480-952727c0b90e4c4f.webp",
+          "width": 360,
+          "height": 480,
+          "bytes": 23124,
+          "sha256": "952727c0b90e4c4f549c8ae485d4b749f4c3279b41c104783849dbe3e35dc8c3"
+        },
+        {
+          "file": "IMG-9818-1280-880618ea59d28776.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 146854,
+          "sha256": "880618ea59d287760a29752b5e7343836b1ba36ee241512a2fa0d3e94c251e9b"
+        },
+        {
+          "file": "IMG-9818-1920-2ad76b0e6ef4670a.webp",
+          "width": 1440,
+          "height": 1920,
+          "bytes": 323004,
+          "sha256": "2ad76b0e6ef4670a010ef40f27eed620f5ff1f6e8e8e1cd069ceb9470f8f6011"
+        },
+        {
+          "file": "IMG-9818-2048-5b685bc9fb6861da.webp",
+          "width": 1536,
+          "height": 2048,
+          "bytes": 353496,
+          "sha256": "5b685bc9fb6861da526f4dc085632cbae183ccb53f4b34a7dd4e32ff34acfc78"
+        }
+      ]
+    },
+    "DSC-3605": {
+      "variants": [
+        {
+          "file": "DSC-3605-480-3cbb8deaac5c2f97.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 8518,
+          "sha256": "3cbb8deaac5c2f9711c53b77578c9e2009c7f1618ab056719c67fa2b8ec8870c"
+        },
+        {
+          "file": "DSC-3605-1280-6ba1a59a8b869ee5.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 36142,
+          "sha256": "6ba1a59a8b869ee533d86510c46f27f21f60b3b24b27de2c871c6b8add6d2ded"
+        },
+        {
+          "file": "DSC-3605-1920-27cfb3522adb5ecc.webp",
+          "width": 1920,
+          "height": 1280,
+          "bytes": 82742,
+          "sha256": "27cfb3522adb5ecc1e243e5eda652638f6e2ea80ad463b2d4e03f3cd656f5f70"
+        },
+        {
+          "file": "DSC-3605-2880-96395a3e1f8cad41.webp",
+          "width": 2880,
+          "height": 1920,
+          "bytes": 222040,
+          "sha256": "96395a3e1f8cad41414692a05acbe0e60ee9f69d0335dd564c154ba7a0ed6364"
+        }
+      ]
+    },
+    "IMG-9863": {
+      "variants": [
+        {
+          "file": "IMG-9863-480-60d32cad5530c017.webp",
+          "width": 360,
+          "height": 480,
+          "bytes": 29330,
+          "sha256": "60d32cad5530c017833a98f56e213491fb88a65c989467b3c9e567c7560e9bcb"
+        },
+        {
+          "file": "IMG-9863-1280-b17835a709cf5674.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 133870,
+          "sha256": "b17835a709cf56741fb436ed7919585c46a08fc7da4fbec9c7d5ceb7a0e68a8e"
+        },
+        {
+          "file": "IMG-9863-1920-428dcc54f771924e.webp",
+          "width": 1440,
+          "height": 1920,
+          "bytes": 293022,
+          "sha256": "428dcc54f771924e3ffb9d4082d5626f2a2d56aa343de332df1e606f2b7d97c6"
+        },
+        {
+          "file": "IMG-9863-2048-27bbbc3d83e8f551.webp",
+          "width": 1536,
+          "height": 2048,
+          "bytes": 320350,
+          "sha256": "27bbbc3d83e8f551cf32ec00823eaa2580761ec5e0724d268818dcb57e242258"
+        }
+      ]
+    },
+    "IMG-9869": {
+      "variants": [
+        {
+          "file": "IMG-9869-480-1a4abd12827eb7ba.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 15440,
+          "sha256": "1a4abd12827eb7ba098cf112eda56246431942cc3998759331126bd407df64c1"
+        },
+        {
+          "file": "IMG-9869-1280-df335dd6ff35962c.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 107798,
+          "sha256": "df335dd6ff35962cb7889642d1bc3fc828190194e1d2121b05a644b02899100e"
+        },
+        {
+          "file": "IMG-9869-1920-c8d59f9e49f7ac34.webp",
+          "width": 1920,
+          "height": 1440,
+          "bytes": 245922,
+          "sha256": "c8d59f9e49f7ac342d47422c4ced4169a6f1027e0cd267e8d0aed105167d13c5"
+        },
+        {
+          "file": "IMG-9869-2048-9917032cbbe14195.webp",
+          "width": 2048,
+          "height": 1536,
+          "bytes": 268864,
+          "sha256": "9917032cbbe14195a63a79f03448c75e794d89e66f7906f1c109cdae6f009cf2"
+        }
+      ]
+    },
+    "IMG-9868": {
+      "variants": [
+        {
+          "file": "IMG-9868-480-02be742d2503c435.webp",
+          "width": 480,
+          "height": 360,
+          "bytes": 46514,
+          "sha256": "02be742d2503c435e5e3b96891a824a1ed7c7837ca6de683bc1b383f0d7ebeb1"
+        },
+        {
+          "file": "IMG-9868-1280-875d27fc5c8b6beb.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 297976,
+          "sha256": "875d27fc5c8b6bebceac4252fd74a781668eed5e70de8f904e1a8ea563d04f9a"
+        },
+        {
+          "file": "IMG-9868-1920-502ba1e0c3ca7ab0.webp",
+          "width": 1920,
+          "height": 1440,
+          "bytes": 651656,
+          "sha256": "502ba1e0c3ca7ab0d1783bb4659d0e923cb2713808fb8fb7940cf0033f75cc5b"
+        },
+        {
+          "file": "IMG-9868-2048-33285755c1d58525.webp",
+          "width": 2048,
+          "height": 1536,
+          "bytes": 719312,
+          "sha256": "33285755c1d58525dd97aa035919cc09f4b906e7ac25bf2f237c5d551f859f43"
+        }
+      ]
+    },
+    "IMG-9866": {
+      "variants": [
+        {
+          "file": "IMG-9866-480-9c2863406ebc1eea.webp",
+          "width": 360,
+          "height": 480,
+          "bytes": 16842,
+          "sha256": "9c2863406ebc1eea4b27dd9710f589b999ad8140a5427b67045a56dfc73bf7cd"
+        },
+        {
+          "file": "IMG-9866-1280-c16488b914b1e4ce.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 89646,
+          "sha256": "c16488b914b1e4cebf735c6b1eb9078df7ae30b0400b23ffb1b7b18e2bb29f1c"
+        },
+        {
+          "file": "IMG-9866-1920-94e5ef327123d7b0.webp",
+          "width": 1440,
+          "height": 1920,
+          "bytes": 195276,
+          "sha256": "94e5ef327123d7b052b60d63e4ba50b35ecec7350585e2eea2f7040baa2899ab"
+        },
+        {
+          "file": "IMG-9866-2048-fbcb837a8d5c4b7b.webp",
+          "width": 1536,
+          "height": 2048,
+          "bytes": 213342,
+          "sha256": "fbcb837a8d5c4b7b50c4c591577393493d0a9a1a3df32b76fa13bbca2ebbbc76"
+        }
+      ]
+    },
+    "IMG-9875": {
+      "variants": [
+        {
+          "file": "IMG-9875-480-8d3e36e200a01b53.webp",
+          "width": 360,
+          "height": 480,
+          "bytes": 32346,
+          "sha256": "8d3e36e200a01b53868ac21a9c32c038e7c53a3946e55a214074ede484828c15"
+        },
+        {
+          "file": "IMG-9875-1280-2c6c946085b31c0c.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 228166,
+          "sha256": "2c6c946085b31c0ce114197c66272c0fa6be12baa3fac604893aef947afb0099"
+        },
+        {
+          "file": "IMG-9875-1920-512fbf2cc741f07e.webp",
+          "width": 1440,
+          "height": 1920,
+          "bytes": 508276,
+          "sha256": "512fbf2cc741f07ef8396b0bad0034b01fe0adcee4face2bea0de44476b7c54b"
+        },
+        {
+          "file": "IMG-9875-2048-d1cbff3eeb5e3e80.webp",
+          "width": 1536,
+          "height": 2048,
+          "bytes": 556646,
+          "sha256": "d1cbff3eeb5e3e8063d2684e2e44244f67973ca64a47f54f42ab14bcd3f8aab6"
+        }
+      ]
+    }
+  }
+}
