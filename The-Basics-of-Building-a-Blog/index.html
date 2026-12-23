@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Basics of Building a Blog · Lincoln Zhou</title><meta name="description" content="从注册 GitHub 账号到发布第一篇文章，记录这个博客最初是怎样用 Jekyll 和 GitHub Pages 搭起来的。"><link rel="canonical" href="https://lincoln-zhou.github.io/The-Basics-of-Building-a-Blog/"><link rel="alternate" type="application/atom+xml" title="Lincoln Zhou" href="/feed.xml"><link rel="icon" type="image/svg+xml" href="/sun.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#fcfcf9"><meta property="og:site_name" content="Lincoln Zhou"><meta property="og:title" content="The Basics of Building a Blog"><meta property="og:description" content="从注册 GitHub 账号到发布第一篇文章，记录这个博客最初是怎样用 Jekyll 和 GitHub Pages 搭起来的。"><meta property="og:url" content="https://lincoln-zhou.github.io/The-Basics-of-Building-a-Blog/"><meta property="og:type" content="article"><meta property="article:published_time" content="2020-07-01T00:00:00.000Z"><meta property="og:image" content="https://lincoln-zhou.github.io/photographs/editorial/window-1680-cebe021b0eb25d75.webp"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/_astro/Site.CManlSG_.css"><link rel="stylesheet" href="/_astro/_slug_.Cc_ZZLyy.css"></head><body id="top"><a class="skip" href="#main">跳至正文</a><header class="sheet masthead"><a class="brand" href="/"><img src="/sun.svg" alt="" width="32" height="32">Lincoln Zhou</a><nav aria-label="主导航"><a href="/">首页</a><a href="/travel/">游记</a><a href="/tech/" aria-current="page">技术</a><a href="/about/">关于</a></nav></header><main id="main"><article class="article technical"><header class="post-title"><a href="/tech/" class="folio">技术　·　博客</a><h1 lang="en">The Basics of Building a Blog</h1><div class="byline">Lincoln Zhou <i></i><time datetime="2020-07-01">2020.07.01</time></div></header><div id="frames"><div class="prose" lang="en"><p>In this post, I will briefly introduce ways to bulid a free personal blog using GitHub Pages and jekyll framework.</p>
+<p>Follow the steps, and you will:</p>
+<ul>
+<li>Learn the basics about GitHub Pages and jekyll framework</li>
+<li>Have a personal blog hosted on GitHub Pages and be able to access it with your web browser</li>
+<li>Learn how to add new posts to your blog</li>
+</ul>
+<p>To follow the steps smoothly, it’s suggested that you should be equipped with the following:</p>
+<ul>
+<li>Basic knowlege of GitHub and Markdown (tutorials can be found <a href="https://guides.github.com/features/mastering-markdown/">here</a>)</li>
+<li>A personal GitHub account</li>
+</ul>
+<h2 id="create-the-blog">Create the Blog</h2>
+<p>Shortly speaking, GitHub Pages offers you an environment to host your static website pages, while jekyll helps you handling most technical things and enables you to focus on content of the blog. A combination of the two makes it easy for beginners to build their personal blogs. While it may not be as powerful as blogs based on other  frameworks such as WordPress, it meets the needs of most people.</p>
+<p>To get your blog ready, fork <a href="https://github.com/barryclark/jekyll-now">this repository</a> to your GitHub account, and change your own repository (which you just forked from the URL above) name to this format:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>yourName.github.io</span></span>
+<span class="line"><span>// yourName is your GitHub account name</span></span></code></pre>
+<p>For example, if my GitHub account name is Lincoln, change the name of repository to <code>Lincoln.github.io</code> .</p>
+<p>Now, just wait a minute, then open your web browser and go to <code>yourName.github.io</code>, you shall see the icon of jekyll and a notice telling that you’re up and running.</p>
+<p>Till here, a blog with your unique URL has been generated and is accessible online.</p>
+<h2 id="add-new-posts">Add New Posts</h2>
+<p>Most times, you are suggested to write posts using Markdown, which means you can merely focus on writing the post, and jekyll will handle everything else.</p>
+<p>While GitHub website has basic ability to write Markdown, I still recommend you to use a editor you like, such as Typora, Visual Studio Code and so on.</p>
+<p>I’m not gonna talk about how to write Markdown here, but be advised, in order to make jekyll recognize your post file, there are some unique syntax you should pay attention to in your <code>.md</code> file, for example, each new <strong>post</strong> should start with this:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>---</span></span>
+<span class="line"><span>layout: post</span></span>
+<span class="line"><span>title: yourTitle //title of this post</span></span>
+<span class="line"><span>---</span></span></code></pre>
+<p>Also, bear in mind that <strong>what you see in your editor isn’t exactly what you’ll see in the rendered webpage</strong>, the UI can be ugly if you write some part of the Markdown file inappropriately. You may need to try a few times before making the post looks exactly what you want.</p>
+<p>After finishing the writing work, let’s release the post. First, change the Markdown file name to:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>YYYY-MM-DD-postTitle.md</span></span></code></pre>
+<p>For example, I have a new post called “About This Blog”, and I released it on July 1st, 2020, then the file should be renamed into <code>2020-7-1-About-This-Blog.md</code>.</p>
+<p>Next, upload the file to <code>yourName.github.io/_posts</code> on GitHub, commit changes, done.</p>
+<p>Now wait a moment, and the post you just upload will be accessible from the index page of your personal blog.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>This part is the most basic yet most important one to build a personal blog. In the next post, I’ll introduce more on customizing your personal blog.</p>
+</div></div><footer class="post-end"><img src="/sun.svg" width="29" height="29" alt=""><a class="read" href="/tech/">全部技术文章</a></footer><section class="comments" aria-label="评论"><button class="read" id="show-comments" data-url="https://lincoln-zhou.github.io/The-Basics-of-Building-a-Blog/">加载 Disqus 评论</button><div id="disqus_thread"></div></section></article></main><footer class="sheet footer"><a href="/">© Lincoln Zhou</a><nav aria-label="页脚"><a href="https://github.com/Lincoln-Zhou">GitHub</a><a href="mailto:LincolnZh@protonmail.com">Email</a><a href="/feed.xml">订阅</a><a href="/privacy.html">隐私</a></nav><a class="return" href="#top">回到顶部</a></footer></body></html><script type="module" src="/_astro/_slug_.astro_astro_type_script_index_0_lang.BihHt4i_.js"></script>
