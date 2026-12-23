@@ -22,27 +22,3 @@
   src: url(/type/mono.woff2);
   font-display: swap;
 }
-@font-face {
-  font-family: Song;
-  src: url(/fonts/serif-400.woff2);
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Song;
-  src: url(/fonts/serif-700.woff2);
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: Hei;
-  src: url(/fonts/sans-400.woff2);
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: Hei;
-  src: url(/fonts/sans-700.woff2);
-  font-weight: 700;
-  font-display: swap;
-}

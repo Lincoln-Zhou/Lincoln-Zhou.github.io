@@ -10,8 +10,8 @@
   --line: #e2e1da;
   --warm: #ae4226;
   --wash: #f5e9e2;
-  --serif: 'Newsreader Variable', Song, 'Songti SC', SimSun, serif;
-  --sans: 'Manrope Variable', 'PingFang SC', 'Microsoft Yahei', Hei, sans-serif;
+  --serif: 'Newsreader Variable', 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC', STSong, 'Microsoft YaHei', serif;
+  --sans: 'Manrope Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
   --mono: 'IBM Plex Mono', monospace;
   --gutter: clamp(24px, 3vw, 65px);
   --railwidth: clamp(198px, 16.5vw, 268px);
