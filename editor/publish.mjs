@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdtemp, cp, writeFile, mkdir, symlink, rm, unlink } from 'node:fs/promises'
 import { upload } from '../scripts/photos.mjs'
+import { siteOrigin } from '../scripts/site.mjs'
 import { publication, checkDoc, rootOf, completeDoc } from './workspace.mjs'
 
 const run = promisify(execFile)
@@ -187,7 +188,7 @@ export async function publish(root, data, progress = () => {}, test = {}) {
       source,
       master,
       warning,
-      url: 'https://lincoln-zhou.github.io/' + encodeURIComponent(d.fields.slug.trim()) + '/',
+      url: siteOrigin + '/' + encodeURIComponent(d.fields.slug.trim()) + '/',
       message: '已推送到 GitHub，Pages 正在部署。'
     }
   } finally {

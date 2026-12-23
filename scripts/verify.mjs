@@ -5,14 +5,18 @@ import { join } from 'node:path'
 import { parse } from 'yaml'
 import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri'
 import { photographPlugin } from './markdown-photos.mjs'
+import { siteOrigin as site, siteHost } from './site.mjs'
 
 const dist = 'dist'
-const site = 'https://lincoln-zhou.github.io'
 const read = (name) => readFileSync(join(dist, name), 'utf8')
 const legacy = JSON.parse(readFileSync('tests/legacy.json', 'utf8'))
 copyFileSync(join(dist, 'privacy/index.html'), join(dist, 'privacy.html'))
 const feed = read('feed.xml')
 const map = read('sitemap.xml')
+assert.equal(read('CNAME').trim(), siteHost, 'Missing or incorrect Pages custom domain')
+assert.equal(read('robots.txt').trim(), 'Sitemap: ' + site + '/sitemap.xml')
+assert(feed.includes('<link rel="self" href="' + site + '/feed.xml"'), 'Incorrect feed URL')
+assert(feed.includes('<id>https://lincoln-zhou.github.io/</id>'), 'Changed Atom feed ID')
 function codeDigest(html) {
   const code = [...html.matchAll(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g)].map(([, block]) =>
     block
@@ -67,7 +71,10 @@ for (const item of legacy) {
     assert(body.includes('id="' + anchor + '"'), 'Lost heading ' + item.path + '#' + anchor)
   assert(feed.includes('<id>' + item.id + '</id>'), 'Lost Atom ID ' + item.id)
   assert(html.includes('datetime="' + expected.date + '"'), 'Lost date ' + expected.date)
-  assert(map.includes('<loc>' + item.id + '/</loc>'), 'Lost sitemap URL ' + item.id)
+  const url = site + '/' + encodeURIComponent(item.path) + '/'
+  assert(map.includes('<loc>' + url + '</loc>'), 'Lost sitemap URL ' + url)
+  assert(feed.includes('<link rel="alternate" href="' + url + '"'), 'Lost article URL ' + url)
+  assert(html.includes('data-url="' + item.id + '/"'), 'Changed Disqus URL ' + item.id)
   assert(
     read(expected.section + '/index.html').includes('href="/' + encodeURIComponent(item.path) + '/"'),
     'Unlisted article ' + item.path
@@ -98,6 +105,9 @@ for (const route of [
 const pages = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'))
 for (const page of pages) {
   const html = read(page)
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+  assert(canonical?.startsWith(site + '/'), 'Incorrect canonical URL for ' + page)
+  assert(html.includes('property="og:url" content="' + canonical + '"'), 'Incorrect share URL for ' + page)
   assert(!html.includes('<dialog'), 'Unexpected modal ' + page)
   assert.equal(html.match(/<h1\b/g)?.length, 1, 'Missing or duplicate title: ' + page)
   for (const m of html.matchAll(/\s(?:src|href)="([^"]+)"/g)) check(m[1], page)

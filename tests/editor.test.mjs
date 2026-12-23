@@ -121,6 +121,7 @@ test('the editor API accepts local files only for its own UI and blocks writes f
   assert.equal((await call('/', null, { host: 'other.example' })).status, 403)
   const index = await call('/')
   token = index.output.match(/name="paper-token" content="([^"]+)"/)[1]
+  assert.equal((await call('/api/state', {})).json().siteHost, 'blog.lincolnzhou.us')
   assert.equal((await call('/api/open', { date }, { origin: 'https://other.example' })).status, 403)
   assert.equal((await call('/.env.local')).status, 404)
   const a = (await call('/api/open', { date })).json()

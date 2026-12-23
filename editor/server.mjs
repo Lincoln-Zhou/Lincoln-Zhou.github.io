@@ -17,6 +17,7 @@ import {
   mediaPath
 } from './workspace.mjs'
 import { r2Settings, summary, publish } from './publish.mjs'
+import { siteHost } from '../scripts/site.mjs'
 
 const dir = fileURLToPath(new URL('./ui/', import.meta.url))
 const fonts = {
@@ -103,7 +104,7 @@ export async function makeServer(root) {
               name: url.searchParams.get('name')
             }
           : JSON.parse((await receive(req, 2400000)).toString())
-        if (path === '/api/state') return reply({ ...library(root), r2: r2Settings(root).ready, job })
+        if (path === '/api/state') return reply({ ...library(root), siteHost, r2: r2Settings(root).ready, job })
         if (path === '/api/document') return reply(present(root, readDoc(root, body.id)))
         if (path === '/api/preview') return reply(await preview(root, body))
         if (path === '/api/status') return reply({ job })

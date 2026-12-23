@@ -15,7 +15,7 @@ const json = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const files = (dir) => (existsSync(dir) ? readdirSync(dir) : [])
 const string = (value) => (typeof value === 'string' ? value : '')
 const reserved =
-  /^(?:tech|travel|about|privacy|404|index|feed\.xml|sitemap\.xml|images|photographs|fonts|licenses|favicon\.ico|robots\.txt|con|prn|aux|nul|com[0-9]|lpt[0-9])$/i
+  /^(?:tech|travel|about|privacy|404|index|cname|feed\.xml|sitemap\.xml|images|photographs|fonts|licenses|favicon\.ico|robots\.txt|con|prn|aux|nul|com[0-9]|lpt[0-9])$/i
 export const rootOf = (root, id) => {
   if (!/^[a-f0-9]{16}$/.test(id)) throw Error('草稿编号无效')
   return join(root, '.drafts', 'editor', id)

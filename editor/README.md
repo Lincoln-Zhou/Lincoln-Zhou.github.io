@@ -39,7 +39,7 @@ npm run editor
 点击「发布」查看网址、新增照片数量和体积，按需选择图片存放位置。
 
 - **GitHub Pages** 可直接使用。新增 WebP 和相册清单随文章提交到公开仓库。
-- **Cloudflare R2** 需要先建桶，配置可公开访问的图片子域名。在本机复制 [示例配置](../.env.example) 为 `.env.local`，填入账号 ID、桶名、仅对此桶有读写权限的 S3 凭据和图片域名。域名形如 `https://img.example.com`。重新打开发布窗口即可读取配置。密钥只由本机后端读取。使用已有照片时沿用其地址，不会重复上传或搬迁历史相册。
+- **Cloudflare R2** 需要先建桶，配置可公开访问的图片子域名。在本机复制 [示例配置](../.env.example) 为 `.env.local`，填入账号 ID、桶名、仅对此桶有读写权限的 S3 凭据和图片域名。域名形如 `https://img.lincolnzhou.us`。重新打开发布窗口即可读取配置。密钥只由本机后端读取。使用已有照片时沿用其地址，不会重复上传或搬迁历史相册。
 
 「仅检查构建」在临时 Git 工作区内生成完整网站并检查图片和链接，不会上传或推送。「确认发布」会再次构建。若选择 R2，会先上传并验证每个图片地址，随后用一次 Git 原子推送一起更新 `astro` 和 `master`。GitHub Pages 部署需要一点时间，可从[部署记录](https://github.com/Lincoln-Zhou/Lincoln-Zhou.github.io/actions)查看结果。
 

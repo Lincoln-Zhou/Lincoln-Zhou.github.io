@@ -19,6 +19,7 @@ import { createPreview } from './preview.js'
 
 decorate()
 let doc,
+  siteHost,
   dirty = 0,
   saveTimer,
   queue = Promise.resolve(),
@@ -260,7 +261,7 @@ function settings() {
       '<label>正文语言' +
       select('lang', { 'zh-CN': '中文', en: 'English' }) +
       '</label></div>' +
-      input('网址 · lincoln-zhou.github.io/', 'slug', doc.source ? 'readonly' : 'placeholder="如 kyushu-2026"') +
+      input('网址 · ' + esc(siteHost) + '/', 'slug', doc.source ? 'readonly' : 'placeholder="如 kyushu-2026"') +
       '<label>摘要<textarea rows="3" id="f-description" placeholder="用于首页、列表和分享链接">' +
       esc(f.description) +
       '</textarea></label>' +
@@ -692,7 +693,7 @@ async function publishDialog(pending) {
     '发布文章',
     '<div class="stack"><h3>' +
       esc(doc.fields.title) +
-      '</h3><p>lincoln-zhou.github.io/' +
+      '</h3><p>' + esc(siteHost) + '/' +
       esc(doc.fields.slug) +
       '/</p>' +
       (pending
@@ -731,7 +732,8 @@ async function publishDialog(pending) {
 }
 $('#publish').onclick = run(() => publishDialog())
 async function boot() {
-  const { drafts, job } = await api('state')
+  const { drafts, job, siteHost: host } = await api('state')
+  siteHost = host
   const id = job?.running ? job.id : localStorage.getItem('paper.last')
   if (id) {
     try {

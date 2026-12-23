@@ -3,7 +3,7 @@ import {render} from 'astro:content'
 import Site from '../layouts/Site.astro'
 import Photo from '../components/Photo.astro'
 import {photo} from '../lib/images'
-import {published,labels,pathOf,dateISO,stamp,type Post} from '../lib/blog'
+import {published,labels,pathOf,identityOf,dateISO,stamp,type Post} from '../lib/blog'
 import 'photoswipe/style.css'
 interface Props{post:Post}
 export async function getStaticPaths(){
@@ -15,7 +15,7 @@ const d=post.data
 const travel=d.section==='travel'
 const hero=d.cover?photo(d.cover):undefined
 const link='/'+d.section+'/'
-const url=new URL(pathOf(post),Astro.site)
+const commentUrl=identityOf(post,Astro.site!)
 ---
 <Site title={d.title} section={d.section} description={d.description} image={hero?.full} date={d.date} article canonical={pathOf(post)}>
   <article class:list={['article',travel?'journal':'technical']}>
@@ -34,7 +34,7 @@ const url=new URL(pathOf(post),Astro.site)
       <a class="read" href={link}>全部{travel?'游记':'技术文章'}</a>
     </footer>
     <section class="comments" aria-label="评论">
-      <button class="read" id="show-comments" data-url={url.href}>加载 Disqus 评论</button>
+      <button class="read" id="show-comments" data-url={commentUrl}>加载 Disqus 评论</button>
       <div id="disqus_thread"></div>
     </section>
   </article>

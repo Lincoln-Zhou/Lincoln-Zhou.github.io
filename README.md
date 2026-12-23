@@ -1,8 +1,10 @@
 # Lincoln Zhou 的博客
 
-[首页](https://lincoln-zhou.github.io/) · [游记](https://lincoln-zhou.github.io/travel/) · [技术](https://lincoln-zhou.github.io/tech/) · [关于](https://lincoln-zhou.github.io/about/) · [Atom](https://lincoln-zhou.github.io/feed.xml)
+[首页](https://blog.lincolnzhou.us/) · [游记](https://blog.lincolnzhou.us/travel/) · [技术](https://blog.lincolnzhou.us/tech/) · [关于](https://blog.lincolnzhou.us/about/) · [Atom](https://blog.lincolnzhou.us/feed.xml)
 
 在 `astro` 分支写文章、改样式。GitHub Pages 从 `master` 根目录发布静态文件。[archive/jekyll-2022](https://github.com/Lincoln-Zhou/Lincoln-Zhou.github.io/tree/archive/jekyll-2022) 保留迁移前的版本。
+
+博客使用 [blog.lincolnzhou.us](https://blog.lincolnzhou.us/)，[public/CNAME](public/CNAME) 会随每次构建发布到 `master` 根目录。Cloudflare 中的 `blog` 记录以 CNAME 指向 `lincoln-zhou.github.io`，选择 DNS only。`img.lincolnzhou.us` 单独绑定 R2。
 
 ## 本地编辑器
 
@@ -93,7 +95,7 @@ import Pair from '../../components/Pair.astro'
 ### 接入 Cloudflare R2
 
 1. 创建专用 R2 桶，绑定图片子域名，确认该域名能公开读取图片。创建仅对此桶有 Object Read & Write 权限的 R2 S3 凭据。
-2. 运行 `cp .env.example .env.local`，在本机填入 `R2_ACCOUNT_ID`、`R2_BUCKET`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY` 和 `R2_PUBLIC_URL`。最后一项形如 `https://img.example.com`，不带目录。`.env.local` 已被 Git 忽略。
+2. 运行 `cp .env.example .env.local`，在本机填入 `R2_ACCOUNT_ID`、`R2_BUCKET`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY` 和 `R2_PUBLIC_URL`。最后一项形如 `https://img.lincolnzhou.us`，不带目录。`.env.local` 已被 Git 忽略。
 3. 先运行 `npm run photos -- upload kyushu --dry-run`，核对数量和体积。再运行 `npm run photos -- upload kyushu`，这会上传相册清单内的全部 WebP。文件名带内容摘要，重复运行会跳过同名对象。
 4. 工具逐张检查公开网址的响应，全部成功后才把相册清单切换到 R2。保留文章里的照片编号，提交更新后的 JSON 即可。构建会排除未引用的本地导出图。已在源码分支跟踪过的相册，可在确认切换后用 `git rm -r --cached public/photographs/kyushu` 停止跟踪，导出文件仍在本地。
 
@@ -114,4 +116,4 @@ npm run deploy
 
 ## 旧站兼容
 
-9 篇旧文沿用原地址、标题锚点和 Atom ID，原有插图仍在 `/images/`。点击文章底部的评论按钮才会载入旧站的 Disqus。原 Universal Analytics 代码未启用。旧文封面摄影署名见[关于页](https://lincoln-zhou.github.io/about/)，字体及组件许可证见 [public/licenses](public/licenses)。
+9 篇旧文保留原路径、标题锚点、Atom ID 和 Disqus 讨论串地址。订阅链接和文章分享地址使用新域名。原有插图仍在 `/images/`。点击文章底部的评论按钮才会载入旧站的 Disqus。原 Universal Analytics 代码未启用。旧文封面摄影署名见[关于页](https://blog.lincolnzhou.us/about/)，字体及组件许可证见 [public/licenses](public/licenses)。
