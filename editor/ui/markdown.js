@@ -4,6 +4,7 @@ import { history, historyKeymap, defaultKeymap, undo, redo, indentWithTab } from
 import { syntaxHighlighting, HighlightStyle } from '@codemirror/language'
 import { tags } from '@lezer/highlight'
 import { markdown } from '@codemirror/lang-markdown'
+import { pictures, removalRanges, reorderPhoto } from '../photo-lines.mjs'
 import { $, $$, esc, icon, sizeLabel, friendly } from './common.js'
 
 const style = HighlightStyle.define([
@@ -15,13 +16,6 @@ const style = HighlightStyle.define([
   { tag: tags.quote, class: 'cm-quote' },
   { tag: [tags.link, tags.url], class: 'cm-link' }
 ])
-const decode = (s) =>
-  (s || '')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#91;', '[')
-    .replaceAll('&#93;', ']')
-    .replaceAll('&#92;', '\\')
-    .replaceAll('&amp;', '&')
 const encode = (s) =>
   s
     .replaceAll('&', '&amp;')
@@ -40,37 +34,6 @@ export function photoLine(id, { alt = friendly(id), size = 'wide', caption = '' 
     (caption ? ' "' + encode(caption) + '"' : '') +
     ')'
   )
-}
-const pattern = /^!\[([^\]]*)\]\(photo:([^\s#)]+)(?:#(normal|wide|panorama))?(?: "([^"]*)")?\)\s*$/u
-export function pictures(doc) {
-  const rows = []
-  let fence = ''
-  for (let i = 1; i <= doc.lines; i++) {
-    const line = doc.line(i),
-      mark = /^\s{0,3}([~\x60]{3,})/.exec(line.text)
-    if (mark) {
-      if (!fence) fence = mark[1]
-      else if (mark[1].startsWith(fence)) fence = ''
-      continue
-    }
-    if (fence) continue
-    const m = pattern.exec(line.text)
-    if (m) {
-      const pair = rows.at(-1)?.number === i - 1
-      if (pair) rows.at(-1).pair = true
-      rows.push({
-        number: i,
-        from: line.from,
-        to: line.to,
-        id: m[2],
-        alt: decode(m[1]),
-        size: m[3] || 'normal',
-        caption: decode(m[4]),
-        pair
-      })
-    }
-  }
-  return rows
 }
 class PhotoWidget extends WidgetType {
   constructor(row, media, open) {
@@ -95,7 +58,7 @@ class PhotoWidget extends WidgetType {
       '"><span><b>' +
       esc(row.caption || row.alt || friendly(row.id)) +
       '</b><small>' +
-      esc(row.pair ? '并排' : sizeLabel[row.size]) +
+      esc(row.count > 1 ? '组图 ' + (row.index + 1) + ' / ' + row.count : sizeLabel[row.size]) +
       '　·　' +
       this.media.width +
       ' × ' +
@@ -251,9 +214,8 @@ export function writer({ getMedia, changed, openPhoto, save }) {
     update(pos, pos, before + text + after)
   }
   const remove = (row) => {
-    const doc = view.state.doc
-    const end = row.to + (row.to < doc.length ? 1 : 0)
-    update(row.from, end, '')
+    const [{ from, to }] = removalRanges(view.state.doc, [row])
+    update(from, to, '')
   }
   const dropPoint = (e) => {
     const doc = view.state.doc
@@ -269,11 +231,17 @@ export function writer({ getMedia, changed, openPhoto, save }) {
   }
   const move = (row, pos) => {
     if (pos >= row.from && pos <= row.to) return
-    const text = view.state.doc.sliceString(row.from, row.to)
     const doc = view.state.doc
-    const end = row.to + (row.to < doc.length ? 1 : 0)
-    const rest = doc.sliceString(0, row.from) + doc.sliceString(end)
-    if (pos > row.to) pos -= end - row.from
+    const reordered = reorderPhoto(doc, row, pos)
+    if (reordered) {
+      update(reordered.from, reordered.to, reordered.text)
+      return
+    }
+    const text = doc.sliceString(row.from, row.to)
+    const [{ from, to }] = removalRanges(doc, [row])
+    const rest = doc.sliceString(0, from) + doc.sliceString(to)
+    if (pos > row.to) pos = Math.max(from, pos - (to - from))
+    else pos = Math.min(from, pos)
     const left = rest.slice(0, pos).replace(/\n+$/, '')
     const right = rest.slice(pos).replace(/^\n+/, '')
     const content = [left, text, right].filter(Boolean).join('\n\n')

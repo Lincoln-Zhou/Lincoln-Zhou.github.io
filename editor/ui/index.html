@@ -47,10 +47,12 @@
           <section id="photos"></section>
         </div>
         <div id="selection" hidden>
-          <span id="picked"></span><button id="unselect" title="取消选择"><i data-icon="X"></i></button
-          ><button id="pair" class="primary">并排插入</button>
+          <span id="picked"></span>
+          <button id="unselect" title="取消选择"><i data-icon="X"></i></button>
+          <button id="deleteSelection" class="danger" title="删除所选本地照片"><i data-icon="Trash2"></i></button>
+          <button id="pair" class="primary">插入组图</button>
         </div>
-        <div id="filmnote"><i data-icon="GripVertical"></i>拖入正文，或勾选两张并排</div>
+        <div id="filmnote"><i data-icon="GripVertical"></i>拖入正文，或勾选多张组图</div>
       </aside>
       <section class="writing">
         <div class="bar tools" id="tools">
@@ -120,7 +122,7 @@
         </div>
       </section>
     </main>
-    <dialog id="dialog" aria-labelledby="dialogHeading">
+    <dialog id="dialog" closedby="none" aria-labelledby="dialogHeading">
       <div class="dialog-title">
         <h2 id="dialogHeading"></h2>
         <button id="close" title="关闭"><i data-icon="X"></i></button>

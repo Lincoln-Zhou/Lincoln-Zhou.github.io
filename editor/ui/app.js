@@ -16,6 +16,7 @@ import {
 } from './common.js'
 import { writer, photoLine } from './markdown.js'
 import { createPreview } from './preview.js'
+import { maxGroupSize } from '../../scripts/photo-layout.mjs'
 
 decorate()
 let doc,
@@ -39,12 +40,7 @@ const controls = (label, extra = '') =>
   '</button></div>'
 const hide = () => dialog.close()
 $('#close').onclick = hide
-dialog.onclick = (e) => {
-  if (e.target === dialog) {
-    const r = dialog.getBoundingClientRect()
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) hide()
-  }
-}
+dialog.addEventListener('cancel', (e) => e.preventDefault())
 const ref = () => ({ id: doc.id, rev: doc.rev })
 const setSave = (msg, fail = false) => {
   $('#save span').textContent = msg
@@ -302,8 +298,9 @@ for (const id of ['settings', 'topic', 'date']) $('#' + id).onclick = settings
 function choose() {
   $('#selection').hidden = !selection.length
   $('#filmnote').hidden = !!selection.length
-  $('#picked').textContent = '已选 ' + selection.length
-  $('#pair').textContent = selection.length === 2 ? '并排插入' : '插入照片'
+  $('#picked').textContent = selection.length + ' / ' + maxGroupSize
+  $('#pair').textContent = selection.length > 1 ? '插入组图' : '插入照片'
+  $('#deleteSelection').hidden = !selection.every((id) => media(id)?.local)
   for (const tile of $$('.tile')) {
     const i = selection.indexOf(tile.dataset.id)
     tile.classList.toggle('selected', i !== -1)
@@ -332,7 +329,8 @@ function gallery() {
     tile.className = 'tile'
     tile.dataset.id = item.id
     tile.innerHTML =
-      '<button class="thumb" draggable="true" title="编辑或插入 · ' +
+      '<button class="thumb" draggable="true" title="' +
+      (item.local ? '插入、设为封面或删除' : '插入或设为封面') + ' · ' +
       esc(name) +
       '"><img loading="lazy" draggable="false" src="' +
       esc(item.thumb) +
@@ -355,8 +353,8 @@ function gallery() {
     $('.thumb', tile).onclick = () => photoDialog(item.id)
     $('.pick', tile).onclick = () => {
       if (selection.includes(item.id)) selection = selection.filter((i) => i !== item.id)
-      else if (selection.length === 2) {
-        toast('一组最多并排两张照片')
+      else if (selection.length >= maxGroupSize) {
+        toast('每组最多 ' + maxGroupSize + ' 张照片')
         return
       } else selection.push(item.id)
       choose()
@@ -367,7 +365,12 @@ function gallery() {
 }
 function insert(ids, pos) {
   if (!ids.length) return
-  editor.block(ids.map((id) => photoLine(id, { size: ids.length > 1 ? 'normal' : 'wide' })).join('\n'), pos)
+  const groups = []
+  for (let i = 0; i < ids.length; i += maxGroupSize) {
+    const group = ids.slice(i, i + maxGroupSize)
+    groups.push(group.map((id) => photoLine(id, { size: group.length > 1 ? 'normal' : 'wide' })).join('\n'))
+  }
+  editor.block(groups.join('\n\n'), pos)
   if (narrow()) desk.classList.add('no-rail')
 }
 $('#pair').onclick = () => {
@@ -379,33 +382,60 @@ $('#unselect').onclick = () => {
   selection = []
   choose()
 }
+$('#deleteSelection').onclick = () => confirmDelete(selection)
 $('#density').onclick = () => $('#photos').classList.toggle('dense')
 $('#show').onclick = () => desk.classList.toggle('no-rail')
 $('#hide').onclick = () => desk.classList.add('no-rail')
 if (narrow()) desk.classList.add('no-rail')
+function confirmDelete(ids) {
+  const items = ids.map(media)
+  const references = editor.rows().filter((row) => ids.includes(row.id)).length
+  const cover = ids.includes(doc.fields.cover)
+  modal(
+    '删除本地照片',
+    '<div class="stack"><div class="delete-thumbs">' +
+      items.map((p) => '<img src="' + esc(p.thumb) + '" alt="' + esc(friendly(p.id)) + '">').join('') +
+      '</div><p>' + items.map((p) => esc(friendly(p.id))).join('、') + '</p>' +
+      '<p class="warn">将永久删除本篇草稿中的 ' + ids.length + ' 张照片及其所有尺寸。' +
+      (references ? '同时移除正文中的 ' + references + ' 处引用。' : '') +
+      (cover ? '同时清除封面' + (doc.fields.featured ? '并取消首页精选' : '') + '。' : '') +
+      '</p><p>原始文件和已发布的照片不受影响。此操作无法撤销。</p></div>' + controls('确认删除')
+  )
+  $('#ok').onclick = run(async () => {
+    if (batch) throw Error('请等待照片处理完成。')
+    batch = true
+    $('#ok').disabled = $('#cancel').disabled = $('#close').disabled = true
+    try {
+      await flush()
+      const result = await api('delete-photos', { ...ref(), ids, removeReferences: !!references || cover })
+      const scroll = paper.scrollTop
+      hide()
+      load(result.doc)
+      paper.scrollTop = scroll
+      toast(result.warning || '已删除 ' + ids.length + ' 张本地照片')
+    } finally {
+      batch = false
+      $('#ok').disabled = $('#cancel').disabled = $('#close').disabled = false
+    }
+  })
+}
+
 function photoDialog(id, row) {
   const item = media(id)
   if (!item) return
   let mode = row?.size || 'wide'
   const rows = editor.rows()
-  const prior = row && rows.find((p) => p.number === row.number - 1)
-  const next = row && rows.find((p) => p.number === row.number + 1)
-  const partner = prior || next
-  const eligible =
-    row &&
-    !partner &&
-    rows.find(
-      (p) =>
-        p.number === row.number + 2 &&
-        !p.pair &&
-        editor
-          .doc()
-          .line(p.number - 1)
-          .text.trim() === ''
-    )
+  const start = row && rows.findIndex((p) => p.number === row.number) - row.index
+  const group = row && rows.slice(start, start + row.count)
+  const after = row && rows[start + row.count]
+  const canJoin =
+    after &&
+    row.count + after.count <= maxGroupSize &&
+    !editor.doc().sliceString(group.at(-1).to, after.from).trim()
+  const grouped = row?.count > 1
   const name = friendly(id)
   modal(
-    row ? '调整照片' : '插入照片',
+    row ? '调整照片' : item.local ? '管理照片' : '插入照片',
     '<div class="stack"><img class="cover-preview" src="' +
       esc(item.src) +
       '" alt="' +
@@ -426,8 +456,8 @@ function photoDialog(id, row) {
       '<label>图注<input id="caption" value="' +
       esc(row?.caption || '') +
       '" placeholder="显示在照片下方，可留空"></label>' +
-      (partner
-        ? '<label class="check"><input type="checkbox" id="separate">拆开这组并排照片</label>'
+      (grouped
+        ? ''
         : '<div class="segment">' +
           Object.keys(sizeLabel)
             .map(
@@ -444,13 +474,20 @@ function photoDialog(id, row) {
             )
             .join('') +
           '</div>') +
-      (eligible ? '<label class="check"><input type="checkbox" id="join">与下方照片并排</label>' : '') +
+      (grouped || canJoin
+        ? '<label>照片组合<select id="arrange"><option value="keep">' +
+          (grouped ? '组图 · 第 ' + (row.index + 1) + ' 张，共 ' + row.count + ' 张' : '单张显示') +
+          '</option>' +
+          (canJoin ? '<option value="join">与下方照片合为一组（共 ' + (row.count + after.count) + ' 张）</option>' : '') +
+          (row.count > 2 ? '<option value="isolate">将这张照片单独成段</option>' : '') +
+          (grouped ? '<option value="split">整组拆为单张</option>' : '') +
+          '</select></label>' : '') +
       '</div>' +
       controls(
         row ? '应用修改' : '插入正文',
         (row
-          ? '<button id="remove" class="left danger" title="移出正文"><i data-icon="Trash2"></i></button>'
-          : '') +
+          ? '<button id="remove" class="left danger"><i data-icon="ImageOff"></i>移出正文</button>'
+          : item.local ? '<button id="deletePhoto" class="left danger"><i data-icon="Trash2"></i>删除照片</button>' : '') +
           '<button id="cover" class="border">' +
           (doc.fields.cover === id ? '更新封面描述' : '设为封面') +
           '</button>'
@@ -471,14 +508,19 @@ function photoDialog(id, row) {
   }
   $('#ok').onclick = () => {
     const tag = photoLine(id, values())
+    const arrange = $('#arrange')?.value
     hide()
     if (!row) editor.block(tag)
-    else if (partner && $('#separate').checked) {
-      editor.update(row.from, row.to, (prior ? '\n' : '') + tag + (next ? '\n' : ''))
-    } else if (eligible && $('#join').checked) editor.update(row.from, eligible.from, tag + '\n')
-    else editor.update(row.from, row.to, tag)
+    else if (arrange === 'isolate') {
+      editor.update(row.from, row.to, (row.index ? '\n' : '') + tag + (row.index < row.count - 1 ? '\n' : ''))
+    } else if (arrange === 'join' || arrange === 'split') {
+      const combined = arrange === 'join' ? rows.slice(start, start + row.count + after.count) : group
+      const lines = combined.map((p) => p.number === row.number ? tag : editor.doc().sliceString(p.from, p.to))
+      editor.update(group[0].from, combined.at(-1).to, lines.join(arrange === 'join' ? '\n' : '\n\n'))
+    } else editor.update(row.from, row.to, tag)
     if (narrow()) desk.classList.add('no-rail')
   }
+  if ($('#deletePhoto')) $('#deletePhoto').onclick = () => confirmDelete([id])
   if (row)
     $('#remove').onclick = () => {
       hide()
@@ -521,7 +563,7 @@ async function addFiles(files, pos = null) {
     if (imported.length) {
       gallery()
       counts()
-      if (pos !== null) editor.block(imported.map((id) => photoLine(id)).join('\n\n'), pos)
+      if (pos !== null) insert(imported, pos)
       toast('已导入 ' + imported.length + ' 张照片')
     }
     if (failed.length) modal('部分照片未导入', '<p>' + failed.map(esc).join('<br>') + '</p>')
@@ -596,6 +638,10 @@ document.addEventListener(
       if (from !== undefined) {
         const row = editor.rows().find((r) => r.from === from && r.id === id)
         if (row) editor.move(row, pos)
+      } else if (selection.includes(id)) {
+        insert(selection, pos)
+        selection = []
+        choose()
       } else insert([id], pos)
     } catch (e) {
       error(e)
@@ -635,10 +681,6 @@ function showJob(job) {
   for (const el of $$('#content button,#content input', dialog))
     el.disabled = job.running || !!result?.url || el.dataset.locked === 'true'
   $('#close').disabled = job.running
-  dialog.oncancel = (e) => {
-    if (job.running) e.preventDefault()
-  }
-  dialog.onclick = null
   if (result?.url) $('#done').hidden = false
   if ($('#done')) $('#done').disabled = false
 }
@@ -652,11 +694,9 @@ async function watch(job) {
       showJob(job)
     } catch (e) {
       $('#close').disabled = false
-      dialog.oncancel = null
       throw e
     }
   }
-  dialog.oncancel = null
   if (job.result?.url && !job.result.warning) load(await api('document', { id: job.id }))
 }
 async function publishDialog(pending) {

@@ -126,17 +126,20 @@ a:hover, button:hover, nav [aria-current]{color:var(--accent)}
 .comments{padding-top:28px;border-top:1px solid var(--line);text-align:center;color:var(--dim)}
 .comments .read{border:none;font-size:.875rem;padding:8px}
 
-/* A paired row shares a height without cropping either original. */
+/* Allocate width in proportion to each frame's aspect ratio. */
 .journal .prose{width:min(86vw,675px)}
 .journal .prose>p:first-child{font-size:1.24em;line-height:1.85}
 .print{min-width:0;margin:clamp(35px,4vw,72px) auto}
 .print .zoom,.print .zoom img{margin:0;width:100%;height:auto}
 .print figcaption{margin:12px 0 0;color:var(--dim);font:400 .875rem/1.65 var(--sans)}
 #frames>.print{margin-top:0}
-.print.wide,.print.panorama,.pair{position:relative;left:50%;transform:translateX(-50%);width:min(89vw,1160px);margin-inline:0}
+.print.wide,.print.panorama,.pair,.photo-set{position:relative;left:50%;transform:translateX(-50%);width:min(89vw,1160px);margin-inline:0}
 .print.panorama{width:min(96vw,1560px)}
-.pair{display:flex;gap:18px;align-items:flex-start;margin-block:clamp(35px,4vw,72px)}
-.pair .print{position:static;transform:none;flex:var(--ratio) 1 0;margin:0;max-width:100%}
+.pair,.photo-set{margin-block:clamp(35px,4vw,72px)}
+.photo-set{display:grid;gap:clamp(20px,2vw,32px);grid-template-columns:minmax(0,1fr)}
+.pair,.photo-row{display:flex;gap:clamp(12px,1.35vw,18px);align-items:flex-start}
+:is(.pair,.photo-row) .print{position:static;transform:none;flex:calc(10 * var(--ratio)) 1 0;margin:0;max-width:100%}
+.photo-row figcaption{margin-top:9px;text-wrap:pretty}
 .pswp__caption{position:absolute;bottom:18px;left:7vw;right:7vw;text-align:center;pointer-events:none;color:#fafafa;font:400 .875rem/1.7 var(--sans)}
 @media(max-width:970px){
  :root{--body:91vw}
@@ -177,6 +180,9 @@ a:hover, button:hover, nav [aria-current]{color:var(--accent)}
  .prose ul,.prose ol{padding-left:1.2em}
  .byline{gap:10px}
  .pair{display:block;width:92vw}.pair .print+.print{margin-top:24px}
+ .photo-set{width:92vw;gap:20px}
+ .photo-row{flex-wrap:wrap;gap:20px 10px}
+ .photo-row.wide-first .print:first-child,.photo-row.wide-last .print:last-child{flex-basis:100%}
  .print.wide{width:92vw}.print.panorama{width:97vw}
  .print figcaption{font-size:.8125rem;margin-top:8px}
 }

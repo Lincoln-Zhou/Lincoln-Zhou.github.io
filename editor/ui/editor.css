@@ -405,11 +405,20 @@ button.on {
 }
 #selection {
   justify-content: space-between;
+  padding-inline: 7px;
+  gap: 2px;
+}
+#picked {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 #selection button {
   height: 28px;
-  padding: 0 8px;
+  padding: 0 6px;
   font-size: 12px;
+}
+#selection svg {
+  width: 15px;
 }
 .writing {
   flex: 1;
@@ -839,6 +848,18 @@ input:is([type='checkbox'], [type='radio']) {
 }
 .danger {
   color: #a14225;
+}
+.delete-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.delete-thumbs img {
+  width: 66px;
+  height: 60px;
+  border-radius: 4px;
+  object-fit: contain;
+  background: #f1f0eb;
 }
 .border {
   border: 1px solid var(--line);

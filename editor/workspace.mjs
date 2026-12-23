@@ -1,11 +1,14 @@
 import { createHash, randomBytes } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse, stringify } from 'yaml'
 import sharp from 'sharp'
 import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri'
 import { toHtml } from 'hast-util-to-html'
-import { picture, figure, photographPlugin } from '../scripts/markdown-photos.mjs'
+import { Text } from '@codemirror/state'
+import { picture, figure, photographPlugin, photoID } from '../scripts/markdown-photos.mjs'
+import { maxGroupSize } from '../scripts/photo-layout.mjs'
+import { pictures, removalRanges } from './photo-lines.mjs'
 import { develop } from '../scripts/photos.mjs'
 
 const uid = () => randomBytes(8).toString('hex')
@@ -233,6 +236,48 @@ export function mediaPath(root, id, name) {
   const d = readDoc(root, id)
   if (!Object.values(d.photos).some((p) => p.variants.some((v) => v.file === name))) throw Error('没有这张照片')
   return join(rootOf(root, id), 'media', name)
+}
+
+export async function deletePhotos(root, info) {
+  const d = checkDoc(root, info)
+  const { ids } = info
+  if (!Array.isArray(ids) || !ids.length || ids.length > maxGroupSize) throw Error('请选择要删除的照片。')
+  const targets = new Set(ids)
+  const files = new Set()
+  for (const id of targets) {
+    const key = string(id).split('/')[1]
+    if (!photoID.test(id) || id !== d.album + '/' + key || !Object.hasOwn(d.photos, key))
+      throw Error('只能删除本篇草稿中导入的本地照片。')
+    for (const { file } of d.photos[key].variants) {
+      if (!/^[\p{L}\p{N}_-]+-\d+-[a-f0-9]{16}\.webp$/u.test(file)) throw Error('本地照片文件名无效。')
+      files.add(file)
+    }
+  }
+  const body = Text.of(d.text.split(/\r?\n/))
+  const rows = pictures(body).filter((row) => targets.has(row.id))
+  const cover = targets.has(d.fields.cover)
+  if ((cover || rows.length) && info.removeReferences !== true) throw Error('请先确认同时移除正文或封面引用。')
+  if (cover) Object.assign(d.fields, { cover: '', coverAlt: '', featured: false })
+  if (rows.length) {
+    let next = body
+    for (const { from, to } of removalRanges(body, rows).reverse()) next = next.replace(from, to, Text.empty)
+    d.text = next.toString()
+  }
+  // Hand-written Markdown can reference a photo outside the lines the editor recognizes.
+  const { used } = await renderPost(root, d)
+  if (used.some((id) => targets.has(id))) throw Error('正文仍有这张照片的引用，请先在 Markdown 源码中移除。')
+  checkDoc(root, info)
+  for (const id of targets) delete d.photos[id.split('/')[1]]
+  storeDoc(root, d)
+  let warning = ''
+  for (const file of files) {
+    try {
+      rmSync(join(rootOf(root, d.id), 'media', file), { force: true })
+    } catch {
+      warning = '已从草稿移除，部分本地文件未能清理。'
+    }
+  }
+  return { doc: d, warning }
 }
 
 const sessions = new Map()

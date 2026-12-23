@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
   addPhoto,
+  deletePhotos,
   library,
   openDoc,
   readDoc,
@@ -18,6 +19,9 @@ import {
   convertExample
 } from '../editor/workspace.mjs'
 import { r2Settings } from '../editor/publish.mjs'
+import { photoRows } from '../scripts/photo-layout.mjs'
+import { Text } from '@codemirror/state'
+import { pictures, reorderPhoto, removalRanges } from '../editor/photo-lines.mjs'
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'journal-draft-'))
@@ -27,6 +31,72 @@ function fixture(t) {
   return root
 }
 const date = '2026-12-23'
+test('dragging a card within a group keeps its caption, neighbours and paragraph boundaries', () => {
+  const lines = ['board', 'drawers', 'window', 'prints'].map((k) => '![图](photo:editorial/' + k + ' "图注' + k + '")')
+  const doc = Text.of(['开头', '', ...lines, '', '结尾'])
+  const [a, b, c, d] = pictures(doc)
+  assert.equal(reorderPhoto(doc, a, d.to).text, [...lines.slice(1), lines[0]].join('\n'))
+  assert.equal(reorderPhoto(doc, d, a.from).text, [lines[3], ...lines.slice(0, 3)].join('\n'))
+  assert.equal(reorderPhoto(doc, b, doc.length), undefined)
+  const [{ from, to }] = removalRanges(doc, [b, c])
+  assert.equal(doc.replace(from, to, Text.empty).toString(), ['开头', '', lines[0], lines[3], '', '结尾'].join('\n'))
+})
+
+test('photo groups balance rows and preserve reading order, individual captions and zoom targets', async (t) => {
+  const root = fixture(t)
+  const d = openDoc(root, { date })
+  const ids = ['board', 'drawers', 'window', 'prints', 'board', 'window', 'prints']
+  const lines = ids.map((key, i) => '![照片' + i + '](photo:editorial/' + key + '#wide "图注' + i + '")')
+  for (const [n, layout] of [[3, [3]], [4, [2, 2]], [5, [3, 2]], [6, [3, 3]]]) {
+    const { html } = await renderPost(root, { ...d, text: lines.slice(0, n).join('\n') })
+    assert.match(html, /class="photo-set"/)
+    assert.deepEqual(html.split('class="photo-row').slice(1).map((s) => s.match(/<figure /g).length), layout)
+    assert.equal(html.match(/data-pswp-width/g).length, n)
+    assert.deepEqual([...html.matchAll(/<figcaption>图注(\d)<\/figcaption>/g)].map((m) => Number(m[1])),
+      Array.from({ length: n }, (_, i) => i))
+    assert.doesNotMatch(html, /print wide/)
+  }
+  const mixed = [2, 2, 1, 0.7, 0.7].map((width) => ({ width, height: 1 }))
+  assert.deepEqual(photoRows(mixed).map((row) => row.length), [2, 3])
+  await assert.rejects(renderPost(root, { ...d, text: lines.join('\n') }), /最多 6 张/)
+})
+
+test('deletion is scoped to this revision and local album and clears only confirmed references', async (t) => {
+  const root = fixture(t)
+  let doc = openDoc(root, { date })
+  const add = async (name) => {
+    const result = await addPhoto(root, { ...doc, name }, readFileSync('public/images/' + name))
+    doc = result.doc
+    return doc.album + '/' + result.key
+  }
+  const a = await add('mbp13.jpeg')
+  const b = await add('mbp16.jpeg')
+  const line = '![甲](photo:' + a + '#wide "注释")'
+  const keep = '![保留](photo:editorial/prints)'
+  const code = '~~~md\n' + line + '\n~~~'
+  const text = [code, line + '\n' + keep + '\n![乙](photo:' + b + ')', '段落', line, '结尾'].join('\n\n')
+  const before = doc
+  doc = saveDoc(root, { ...doc, text, fields: { ...doc.fields, cover: a, coverAlt: '封面', featured: true } })
+  const files = Object.values(doc.photos).flatMap((p) =>
+    p.variants.map((v) => join(rootOf(root, doc.id), 'media', v.file)))
+  const data = { id: doc.id, rev: doc.rev, ids: [a, b], removeReferences: true }
+  await assert.rejects(deletePhotos(root, { ...data, rev: before.rev }), /另一窗口/)
+  await assert.rejects(deletePhotos(root, { ...data, ids: [a, 'editorial/prints'] }), /本地照片/)
+  await assert.rejects(deletePhotos(root, { ...data, removeReferences: false }), /确认/)
+  assert.deepEqual(readDoc(root, doc.id), doc)
+  assert.ok(files.every(existsSync))
+  const { doc: next, warning } = await deletePhotos(root, data)
+  assert.equal(warning, '')
+  assert.equal(next.text, [code, keep, '段落', '结尾'].join('\n\n'))
+  assert.equal(next.fields.cover, '')
+  assert.equal(next.fields.coverAlt, '')
+  assert.equal(next.fields.featured, false)
+  assert.deepEqual(next.photos, {})
+  assert.equal(next.rev, doc.rev + 1)
+  assert.deepEqual((await renderPost(root, next)).used, ['editorial/prints'])
+  assert.ok(files.every((f) => !existsSync(f)))
+})
+
 test('an edited first-run sample reopens with its layout and caption without touching the public posts', async (t) => {
   const root = fixture(t)
   const before = library(root).posts
@@ -144,4 +214,11 @@ test('the editor API accepts local files only for its own UI and blocks writes f
     /class="print wide"/
   )
   assert.equal((await call('/api/publish', { id: a.id, rev: saved.rev, dry: false, mode: 'pages' })).status, 400)
+  const deletion = { id: a.id, rev: saved.rev, ids: [item.id], removeReferences: true }
+  assert.equal((await call('/api/delete-photos', deletion, { origin: 'https://other.example' })).status, 403)
+  const deleted = (await call('/api/delete-photos', deletion)).json()
+  assert.equal(deleted.doc.text, '## 摄影')
+  assert.equal(deleted.doc.media.some((m) => m.id === item.id), false)
+  assert.equal(deleted.doc.rev, saved.rev + 1)
+  assert.notEqual((await call(item.thumb)).status, 200)
 })

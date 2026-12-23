@@ -30,7 +30,8 @@ test('preserves crop, respects EXIF orientation, never upscales, strips metadata
   assert.equal(tall.variants.at(-1).height,1200)
   assert.deepEqual(square.variants.map(x=>x.width),[360])
   for(const photo of Object.values(data.photos))for(const v of photo.variants){
-    const m=await sharp(join(root,'public/photographs/test',v.file)).metadata()
+    // Don't let libvips cache a Windows file handle across the second prepare().
+    const m=await sharp(await readFile(join(root,'public/photographs/test',v.file))).metadata()
     assert.equal(m.exif,undefined)
     assert.equal(m.format,'webp')
   }

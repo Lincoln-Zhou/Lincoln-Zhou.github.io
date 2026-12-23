@@ -14,6 +14,7 @@ import {
   present,
   preview,
   addPhoto,
+  deletePhotos,
   mediaPath
 } from './workspace.mjs'
 import { r2Settings, summary, publish } from './publish.mjs'
@@ -114,6 +115,10 @@ export async function makeServer(root) {
         try {
           if (path === '/api/open') return reply(present(root, openDoc(root, body)))
           if (path === '/api/convert') return reply(present(root, convertExample(root, body)))
+          if (path === '/api/delete-photos') {
+            const { doc, warning } = await deletePhotos(root, body)
+            return reply({ doc: present(root, doc), warning })
+          }
           if (path === '/api/save') {
             const { rev, updated } = saveDoc(root, body)
             return reply({ rev, updated })

@@ -84,7 +84,7 @@ const referenced = new Set()
 function check(ref, source) {
   if (!ref || ref.startsWith('#') || ref.startsWith('data:')) return
   const u = new URL(ref, new URL('/' + source, site))
-  assert(u.protocol !== 'photo:', 'Place each photo or pair in its own paragraph: ' + source)
+  assert(u.protocol !== 'photo:', 'Place each photo or group in its own paragraph: ' + source)
   if (u.origin !== site) return
   let resolved = join(dist, decodeURIComponent(u.pathname))
   if (existsSync(resolved) && statSync(resolved).isDirectory()) resolved = join(resolved, 'index.html')

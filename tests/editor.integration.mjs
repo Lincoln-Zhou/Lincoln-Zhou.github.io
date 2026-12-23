@@ -31,6 +31,7 @@ test('editor publishes one draft to an isolated remote and aborts both refs if R
   git('init', '-b', 'astro')
   git('config', 'user.name', 'Local test')
   git('config', 'user.email', 'test@localhost')
+  git('config', 'commit.gpgSign', 'false')
   git('remote', 'add', 'origin', remote)
   for (const item of [
     'public',
@@ -83,7 +84,8 @@ test('editor publishes one draft to an isolated remote and aborts both refs if R
     text:
       '## 独立文章\n\n![照片](photo:' +
       used +
-      '#panorama "飞行")\n\n![左](photo:editorial/drawers)\n![右](photo:editorial/prints)'
+      '#panorama "飞行")\n\n![左](photo:editorial/drawers)\n![右](photo:editorial/prints)\n\n' +
+      '![甲](photo:editorial/drawers)\n![乙](photo:editorial/prints)\n![丙](photo:editorial/window "窗前")'
   })
   const opts = { localOrigin: remote }
   const old = openDoc(root, { source: '2022-10-24-Download-Reddit-Saved-Posts.md' })
@@ -104,6 +106,8 @@ test('editor publishes one draft to an isolated remote and aborts both refs if R
   assert(git('show', 'origin/master:feed.xml').includes('<id>https://blog.lincolnzhou.us/coast</id>'))
   assert.match(output, /class="print panorama"/)
   assert.match(output, /class="pair"/)
+  assert.match(output, /class="photo-set"/)
+  assert.match(output, /<figcaption>窗前<\/figcaption>/)
   assert.match(output, /data-pswp-width/)
   assert.doesNotMatch(output, /photo:roll-/)
   for (const branch of ['astro', 'master'])
