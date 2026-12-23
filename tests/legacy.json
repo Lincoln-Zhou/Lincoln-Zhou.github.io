@@ -10,7 +10,8 @@
     ],
     "images": 0,
     "blocks": 0,
-    "title": "About This Blog"
+    "title": "About This Blog",
+    "sourceSHA256": "d734f0184b3f0747d3895e43cfacad8fe8fbfa31f2f1086c231fd577d99f7964"
   },
   {
     "path": "The-Basics-of-Building-a-Blog",
@@ -24,7 +25,8 @@
     "images": 0,
     "blocks": 3,
     "title": "The Basics of Building a Blog",
-    "codeSHA256": "5948ef396701857b38347c19c48bc4abe511baa59d682bd0985ba9ebe38f0eb3"
+    "codeSHA256": "5948ef396701857b38347c19c48bc4abe511baa59d682bd0985ba9ebe38f0eb3",
+    "sourceSHA256": "f1d03c6889c71dd3c1053ec0112e08ff2be389639b831c5a9d49a6424ddd9572"
   },
   {
     "path": "Choosing-a-Mac-Laptop-in-2020",
@@ -40,7 +42,8 @@
     ],
     "images": 5,
     "blocks": 0,
-    "title": "Choosing a Mac Laptop in 2020"
+    "title": "Choosing a Mac Laptop in 2020",
+    "sourceSHA256": "bec7c82f4caef159369390436a22ecd47cd4f7e15aca52f9408a4fbb89111ba5"
   },
   {
     "path": "Customize-the-Blog",
@@ -56,7 +59,8 @@
     "images": 0,
     "blocks": 3,
     "title": "Customize the Blog",
-    "codeSHA256": "706acbbe06b12402eb769b083532fef635f696e2b3fe0ab7fcc05c93bc49dcd3"
+    "codeSHA256": "706acbbe06b12402eb769b083532fef635f696e2b3fe0ab7fcc05c93bc49dcd3",
+    "sourceSHA256": "6c1584e89ff21826222656f72265f0f0e4d1edf1748794ae51ef90d73e9b66c8"
   },
   {
     "path": "Add-Advanced-Features-to-the-Blog",
@@ -70,7 +74,8 @@
     "images": 0,
     "blocks": 2,
     "title": "Add Advanced Features to the Blog",
-    "codeSHA256": "144086757333d5a3a94ae96cebe938c75818820551037423eed19357b42e752a"
+    "codeSHA256": "144086757333d5a3a94ae96cebe938c75818820551037423eed19357b42e752a",
+    "sourceSHA256": "eed51ae078a88771677018f8c5612b3d35ce7c2b2678da57aa640c4e04ad12c4"
   },
   {
     "path": "Steam转区教程(2020年8月)",
@@ -84,7 +89,8 @@
     ],
     "images": 5,
     "blocks": 0,
-    "title": "Steam转区教程(2020年8月)"
+    "title": "Steam转区教程(2020年8月)",
+    "sourceSHA256": "6adc122840312d6429516a6734fd4ddef12fbaef15624039e2a6b3e5aadbad1b"
   },
   {
     "path": "Install-ROS-on-Ubuntu-20.04.3",
@@ -98,7 +104,8 @@
     "images": 0,
     "blocks": 12,
     "title": "Install ROS on Ubuntu 20.04.3",
-    "codeSHA256": "616d02ad6b619d5b677502b7b0816850edefb679f4e811a6f812d41396c9dc5b"
+    "codeSHA256": "616d02ad6b619d5b677502b7b0816850edefb679f4e811a6f812d41396c9dc5b",
+    "sourceSHA256": "485d76de0aec5dfbbbc6635a72be19c8b95f7694c3fed9f9fccd79f5cacfdeaa"
   },
   {
     "path": "Download-Reddit-Saved-Posts",
@@ -108,7 +115,8 @@
     "images": 0,
     "blocks": 3,
     "title": "Download Reddit Saved Posts",
-    "codeSHA256": "4917d25086f53f121c876631b9990f266fde53a6d0314c987393fe0200acdea5"
+    "codeSHA256": "4917d25086f53f121c876631b9990f266fde53a6d0314c987393fe0200acdea5",
+    "sourceSHA256": "62c1130d59375a1b17302bfbdbe28846dbe354732d6911daee4e79eef569fe76"
   },
   {
     "path": "Batch-Download-Image-Data-From-Pinterest",
@@ -118,6 +126,7 @@
     "images": 0,
     "blocks": 2,
     "title": "Batch-Download Image Data From Pinterest",
-    "codeSHA256": "fb786370eb483176e136b469d29b76680a4d8cd7e35960ed7e9196c14f910a5e"
+    "codeSHA256": "fb786370eb483176e136b469d29b76680a4d8cd7e35960ed7e9196c14f910a5e",
+    "sourceSHA256": "47f0f7117afb2d6b4b82d5fc0fc13a84b1c7242cf8e0a4cbd96d532cb6963d75"
   }
 ]

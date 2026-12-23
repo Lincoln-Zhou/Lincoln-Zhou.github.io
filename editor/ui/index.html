@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>写作室 · Lincoln Zhou</title>
+    <meta name="paper-token" content="PAPER_TOKEN" />
+    <link rel="icon" href="/sun.svg" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/editor.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><img src="/sun.svg" width="26" height="26" alt="" /><span>Lincoln Zhou</span></div>
+      <i class="sep"></i>
+      <button id="library" title="打开文章库">
+        <i data-icon="FolderOpen"></i><span>文章库</span><i data-icon="ChevronDown" class="small"></i>
+      </button>
+      <button id="new" title="新建文章"><i data-icon="Plus"></i><span>新建文章</span></button>
+      <div class="spacer"></div>
+      <button id="save" title="保存到本机 (Ctrl / ⌘ + S)">
+        <i data-icon="CheckCheck"></i><span>已保存到本机</span>
+      </button>
+      <i class="sep"></i>
+      <button id="settings" title="文章设置"><i data-icon="Settings2"></i><span>文章设置</span></button>
+      <button id="publish" class="primary"><span>发布</span><i data-icon="ArrowUpRight"></i></button>
+    </header>
+    <main id="desk">
+      <aside id="film">
+        <div class="bar album-title">
+          <b>照片</b><span id="number"></span>
+          <div class="spacer"></div>
+          <button id="density" title="切换缩略图大小"><i data-icon="LayoutGrid"></i></button>
+          <button id="hide" title="收起照片栏"><i data-icon="PanelLeftClose"></i></button>
+        </div>
+        <div class="gallery">
+          <button id="upload"><i data-icon="ImagePlus"></i><span>拖入或选择照片</span></button>
+          <input
+            hidden
+            type="file"
+            id="files"
+            accept="image/jpeg,image/png,image/webp,image/avif,.avif"
+            multiple
+          />
+          <div id="progress" role="status" hidden></div>
+          <section id="photos"></section>
+        </div>
+        <div id="selection" hidden>
+          <span id="picked"></span><button id="unselect" title="取消选择"><i data-icon="X"></i></button
+          ><button id="pair" class="primary">并排插入</button>
+        </div>
+        <div id="filmnote"><i data-icon="GripVertical"></i>拖入正文，或勾选两张并排</div>
+      </aside>
+      <section class="writing">
+        <div class="bar tools" id="tools">
+          <button id="show" title="展开照片栏"><i data-icon="PanelLeft"></i></button>
+          <button id="headings" title="段落与标题" popovertarget="levels">
+            <strong>H</strong><i data-icon="ChevronDown" class="small"></i>
+          </button>
+          <div id="levels" popover>
+            <button data-heading="">正文</button><button data-heading="## ">H2　章节标题</button
+            ><button data-heading="### ">H3　小标题</button><button data-heading="#### ">H4　小节</button>
+          </div>
+          <i class="sep"></i>
+          <button data-cmd="bold" title="粗体 (Ctrl / ⌘ + B)"><i data-icon="Bold"></i></button>
+          <button data-cmd="italic" title="斜体 (Ctrl / ⌘ + I)"><i data-icon="Italic"></i></button>
+          <button data-cmd="quote" title="引用"><i data-icon="Quote"></i></button>
+          <button data-cmd="list" title="无序列表"><i data-icon="List"></i></button>
+          <button data-cmd="ordered" title="有序列表"><i data-icon="ListOrdered"></i></button>
+          <i class="sep"></i>
+          <button data-cmd="code" title="代码"><i data-icon="Code"></i></button>
+          <button data-cmd="link" title="插入链接 (Ctrl / ⌘ + K)"><i data-icon="Link2"></i></button>
+          <button id="insert" title="从本机选择照片插入正文"><i data-icon="Image"></i></button>
+          <div class="spacer"></div>
+          <button data-cmd="undo" title="撤销"><i data-icon="Undo2"></i></button>
+          <button data-cmd="redo" title="重做"><i data-icon="Redo2"></i></button>
+        </div>
+        <div id="paper">
+          <div class="docmeta">
+            <label class="kind"
+              ><select id="section" aria-label="栏目">
+                <option value="travel">游记</option>
+                <option value="tech">技术</option></select
+              ><i data-icon="ChevronDown" class="small"></i
+            ></label>
+            <button id="topic" title="修改主题"></button>
+            <span class="dot">·</span><button id="date" title="修改日期"></button> <span class="spacer"></span
+            ><button id="sample" title="转成可发布的个人草稿" hidden>本地示例</button>
+          </div>
+          <textarea id="title" rows="1" maxlength="140" placeholder="文章标题" aria-label="文章标题"></textarea>
+          <input id="subtitle" maxlength="180" placeholder="添加副标题" aria-label="副标题" autocomplete="off" />
+          <div id="editor"></div>
+        </div>
+        <div class="status">
+          <span id="words"></span><span class="spacer"></span
+          ><button id="raw" title="切换图片卡片和 Markdown 源码">
+            <i data-icon="Code"></i><span>Markdown 源码</span>
+          </button>
+          <button id="openPreview" title="打开预览"><i data-icon="Eye"></i>预览</button>
+        </div>
+      </section>
+      <section class="preview">
+        <div class="bar preview-top">
+          <b>实时预览</b><span id="live"></span><span class="spacer"></span>
+          <button id="sync" title="同步滚动" aria-pressed="true">
+            <i data-icon="Link2"></i><span>同步滚动</span>
+          </button>
+          <i class="sep"></i>
+          <button id="desktop" title="桌面预览" aria-pressed="true"><i data-icon="Monitor"></i></button>
+          <button id="mobile" title="手机预览" aria-pressed="false"><i data-icon="Smartphone"></i></button>
+          <button id="expand" title="展开预览"><i data-icon="Maximize2"></i></button>
+          <button id="closePreview" title="关闭预览"><i data-icon="X"></i></button>
+        </div>
+        <div id="stage">
+          <div id="sheet">
+            <iframe id="frame" sandbox="allow-same-origin" src="/frame.html" title="博客文章预览"></iframe>
+          </div>
+          <p id="issue" hidden></p>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogHeading">
+      <div class="dialog-title">
+        <h2 id="dialogHeading"></h2>
+        <button id="close" title="关闭"><i data-icon="X"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

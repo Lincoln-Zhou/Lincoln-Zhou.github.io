@@ -4,9 +4,24 @@
 
 在 `astro` 分支写文章、改样式。GitHub Pages 从 `master` 根目录发布静态文件。[archive/jekyll-2022](https://github.com/Lincoln-Zhou/Lincoln-Zhou.github.io/tree/archive/jekyll-2022) 保留迁移前的版本。
 
-## 本地预览
+## 本地编辑器
 
-使用 Node.js 24 和 Git。日常写作无需 Cloudflare 账户。
+使用 Node.js 24 和 Git。第一次在本机运行以下命令。
+
+```sh
+git clone -b astro https://github.com/Lincoln-Zhou/Lincoln-Zhou.github.io.git
+cd Lincoln-Zhou.github.io
+npm ci
+npm run editor
+```
+
+打开终端显示的本机网址，在「新建文章」里写 Markdown、拖入照片、调整排版并预览。点击「发布」可以先离线检查，确认后再上传新照片并更新 GitHub Pages。尚未配置 R2 时可直接用 GitHub Pages 存图。
+
+[写作、预览、草稿备份和发布说明](editor/README.md)
+
+## 命令行预览
+
+也可以使用 Astro 原有的开发服务器查看整个站点。
 
 ```sh
 git clone -b astro https://github.com/Lincoln-Zhou/Lincoln-Zhou.github.io.git

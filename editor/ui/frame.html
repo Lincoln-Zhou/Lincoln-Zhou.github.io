@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/blog.css" />
+    <style>
+      html {
+        scroll-behavior: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #d8d6cf transparent;
+      }
+      a {
+        pointer-events: none;
+      }
+      figure[data-photo] {
+        cursor: pointer;
+      }
+      figure[data-photo]:hover {
+        outline: 2px solid #ba4828;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sheet masthead">
+      <div class="brand"><img src="/sun.svg" alt="" width="32" height="32" />Lincoln Zhou</div>
+      <nav><a>首页</a><a id="travel">游记</a><a id="tech">技术</a><a>关于</a></nav>
+    </header>
+    <main>
+      <article id="article" class="article journal">
+        <header class="post-title">
+          <div class="folio" id="folio"></div>
+          <h1 id="heading"></h1>
+          <em id="sub"></em>
+          <div class="byline">Lincoln Zhou<i></i><time></time></div>
+        </header>
+        <div id="frames"><div class="prose"></div></div>
+        <footer class="post-end">
+          <img src="/sun.svg" alt="" width="29" height="29" /><span id="end" class="read"></span>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
